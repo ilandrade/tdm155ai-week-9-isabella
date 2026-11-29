@@ -1,4 +1,11 @@
-# TDM 155AI week 9 — agents, systems, orchestration
+# tdm155ai-week-9 (Isabella's copy)
+
+**My week 9 work is in [`my-work/`](my-work/README.md):** *The Startup Hunger Games*, my own agent system (seven AI companies as tributes, a Gamemaker, an Arena Host, private elimination votes) in [`systems/startup-hunger-games/`](systems/startup-hunger-games/README.md), and the transcript of its run in class on November 4.
+
+The rest of this repository is the class app from [tdm155ai/tdm155ai-week-9](https://github.com/tdm155ai/tdm155ai-week-9) (copied at commit `15ff0b2`). The only class files changed are the favorite-color starter's answer and its test. Its README follows.
+
+---
+
 
 Class November 4, 2026. Unit 3 begins: beyond the single piece. This repository contains a local Next app for creative agent systems, podcast preparation, and the week's glossary and research. Public repo: https://github.com/tdm155ai/tdm155ai-week-9.
 

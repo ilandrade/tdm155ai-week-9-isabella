@@ -80,6 +80,40 @@ header h1 em{color:var(--ember)}
 @media (min-width:760px){.world article:last-child:nth-child(odd){grid-column:1/-1}}
 .group{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--ember);margin:34px 0 0}
 
+/* ---------- motion ---------- */
+.hdr{position:relative;overflow:hidden}
+.hdr > *:not(.embers){position:relative;z-index:1}
+.embers{position:absolute;inset:0;pointer-events:none;z-index:0}
+.embers i{position:absolute;left:var(--x);bottom:-10px;width:var(--s);height:var(--s);border-radius:50%;background:var(--ember);opacity:0;box-shadow:0 0 8px 2px color-mix(in srgb,var(--ember) 55%,transparent)}
+.nightbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px}
+.nightbar .btn{padding:10px 16px;font-size:14px;cursor:pointer;background:transparent}
+#nightmsg{font:500 14px/1.4 var(--mono);color:var(--ember)}
+.trib{transition:filter .6s,opacity .6s,transform .25s,box-shadow .25s}
+.trib.fallen{filter:grayscale(1);opacity:.5}
+.trib.fallen .fate{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.trib.win{box-shadow:0 0 0 2px var(--ember),0 12px 30px -12px color-mix(in srgb,var(--ember) 70%,transparent)}
+.votes tbody tr{transition:background .2s}
+.votes tbody tr:hover{background:color-mix(in srgb,var(--ember) 9%,transparent)}
+.loop div,.box,.night,.trib{transition:transform .25s ease,box-shadow .25s ease,filter .6s,opacity .6s}
+@media (prefers-reduced-motion:no-preference){
+  header h1 em{animation:flicker 4s ease-in-out infinite}
+  @keyframes flicker{0%,100%{text-shadow:0 0 0 transparent}40%{text-shadow:0 0 18px color-mix(in srgb,var(--ember) 45%,transparent)}46%{text-shadow:0 0 6px color-mix(in srgb,var(--ember) 30%,transparent)}52%{text-shadow:0 0 22px color-mix(in srgb,var(--ember) 50%,transparent)}}
+  .embers i{animation:rise var(--t) linear var(--d) infinite}
+  @keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.85}60%{transform:translate(14px,-260px);opacity:.6}100%{transform:translate(-8px,-520px);opacity:0}}
+  .trib.boom{animation:boom .55s ease}
+  @keyframes boom{20%{transform:translateX(-6px) rotate(-.6deg)}40%{transform:translateX(6px) rotate(.6deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+  .fate.alive{animation:glow 2.2s ease-in-out infinite}
+  @keyframes glow{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--ember) 22%,transparent)}}
+  .loop div:hover,.box:hover,.trib:not(.fallen):hover,.map article:hover,.world article:hover{transform:translateY(-4px);box-shadow:0 12px 26px -16px rgba(0,0,0,.4)}
+  .map article,.world article{transition:transform .25s ease,box-shadow .25s ease}
+  .night:hover{transform:translateX(6px)}
+  .timeline li.big::before{animation:pulse 2.4s ease-out infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ember) 50%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+  .guesses span{transition:transform .2s}
+  .guesses span:hover{transform:translateY(-3px) rotate(-3deg)}
+  .guesses span.yes{animation:pop 2.6s ease-in-out infinite}
+  @keyframes pop{50%{transform:scale(1.08)}}
+}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:34px}
 @media (min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
@@ -157,11 +191,16 @@ table.votes{border-collapse:collapse;width:100%;min-width:620px;font-size:14.5px
 
 footer{padding:40px 0 56px;border-top:1px solid var(--line);font:400 14px/1.7 var(--mono);color:var(--muted)}
 footer a{color:inherit}
+/* startups */
+.fund{align-self:flex-start;font:600 12px/1 var(--mono);padding:6px 10px;border-radius:999px;color:var(--ember);background:color-mix(in srgb,var(--ember) 13%,transparent)}
+.takeaway{margin:34px 0 0;padding:18px 20px;border-radius:14px;background:var(--paper-2,var(--card));border-left:4px solid var(--ember);font-family:var(--serif);font-size:23px;line-height:1.3;max-width:820px}
+.fine{font-size:13.5px;color:var(--muted);margin-top:14px;max-width:820px}
 </style>
 </head>
 <body>
 
-<header class="wrap">
+<header class="wrap hdr">
+  <div class="embers" aria-hidden="true"><i style="--x:6%;--s:5px;--t:7.5s;--d:0s"></i><i style="--x:14%;--s:3px;--t:6s;--d:2.1s"></i><i style="--x:23%;--s:4px;--t:8.2s;--d:1s"></i><i style="--x:31%;--s:3px;--t:6.8s;--d:3.4s"></i><i style="--x:40%;--s:6px;--t:9s;--d:0.6s"></i><i style="--x:48%;--s:3px;--t:7.2s;--d:2.7s"></i><i style="--x:57%;--s:4px;--t:6.4s;--d:4.1s"></i><i style="--x:64%;--s:5px;--t:8.6s;--d:1.6s"></i><i style="--x:72%;--s:3px;--t:7.7s;--d:3s"></i><i style="--x:80%;--s:4px;--t:6.9s;--d:0.3s"></i><i style="--x:88%;--s:6px;--t:8.9s;--d:2.2s"></i><i style="--x:95%;--s:3px;--t:7.1s;--d:4.6s"></i><i style="--x:19%;--s:4px;--t:9.4s;--d:5.2s"></i><i style="--x:52%;--s:3px;--t:8.1s;--d:5.8s"></i><i style="--x:84%;--s:4px;--t:7.4s;--d:6.3s"></i></div>
   <div class="eyebrow">TDM 155AI · Week 9 · Agent systems</div>
   <h1>The Startup <em>Hunger&nbsp;Games</em></h1>
   <p class="lede">Week 9 was about agent systems: you set up the conditions for several AI agents to interact, run them, and see what happens. I made a system where seven AI companies are tributes in an arena, fighting for one round of investor money. Each night they vote in private on which rival is the worst bet. This page covers how I built it in class and what happened when it ran.</p>
@@ -169,16 +208,17 @@ footer a{color:inherit}
     <a class="btn solid" href="#run">What happened</a>
     <a class="btn" href="#class">How it connects to class</a>
     <a class="btn" href="#world">Real-world examples</a>
+    <a class="btn" href="#startups">Startups in this space</a>
     <a class="btn" href="https://github.com/ilandrade/tdm155ai-week-9-isabella/blob/main/my-work/run-20261104/transcript.md">Full transcript</a>
     <a class="btn" href="https://github.com/ilandrade/tdm155ai-week-9-isabella/tree/main/systems/startup-hunger-games">The system's files</a>
   </div>
   <div class="byline">Isabella Andrade · November 2026 · <a href="https://github.com/ilandrade/tdm155ai-week-9-isabella">source on GitHub</a></div>
 
   <div class="stats">
-    <div><b>7</b><span>companies as tributes</span></div>
-    <div><b>5</b><span>nights of private votes</span></div>
-    <div><b>62</b><span>model calls in the class run</span></div>
-    <div><b>$0.81</b><span>spent, under a $3.00 ceiling</span></div>
+    <div><b data-count="7">7</b><span>companies as tributes</span></div>
+    <div><b data-count="5">5</b><span>nights of private votes</span></div>
+    <div><b data-count="62">62</b><span>model calls in the class run</span></div>
+    <div><b data-count="0.81" data-prefix="$" data-dec="2">$0.81</b><span>spent, under a $3.00 ceiling</span></div>
   </div>
 </header>
 
@@ -224,38 +264,39 @@ footer a{color:inherit}
   <h2>Seven companies, one round of capital</h2>
   <p class="lede">Each company is its own agent, with its own file: founding date, product, users, revenue, valuation, weak spots, what it wants, and who its rivals are. All of them see the same public dossier of headline numbers, and they're told never to invent figures.</p>
 
+  <div class="nightbar"><button type="button" id="replay" class="btn">Replay the five nights</button><span id="nightmsg" aria-live="polite">Seven tributes enter the Arena.</span></div>
   <div class="tributes">
-    <article class="trib">
+    <article class="trib" data-night="4" data-name="OpenAI">
       <div class="top"><h3>OpenAI</h3><span class="fate">Out night 4</span></div>
       <div class="role">The famous incumbent, under pressure</div>
       <dl><dt>Valuation</dt><dd>$852B (Mar 2026)</dd><dt>Run rate</dt><dd>~$50B (Sept 2026)</dd><dt>Users</dt><dd>1B+ weekly</dd></dl>
     </article>
-    <article class="trib">
+    <article class="trib" data-night="5" data-name="Claude">
       <div class="top"><h3>Claude</h3><span class="fate">Out night 5</span></div>
       <div class="role">The new front-runner, everyone's target</div>
       <dl><dt>Valuation</dt><dd>$965B (May 2026)</dd><dt>Run rate</dt><dd>$65B+ (July 2026)</dd><dt>Users</dt><dd>not disclosed</dd></dl>
     </article>
-    <article class="trib">
+    <article class="trib" data-night="0" data-name="Replit">
       <div class="top"><h3>Replit</h3><span class="fate alive">Standing</span></div>
       <div class="role">The veteran coding platform</div>
       <dl><dt>Valuation</dt><dd>$9B (Mar 2026)</dd><dt>Run rate</dt><dd>~$525M (Apr 2026)</dd><dt>Users</dt><dd>50M+ total</dd></dl>
     </article>
-    <article class="trib">
+    <article class="trib" data-night="2" data-name="Lovable">
       <div class="top"><h3>Lovable</h3><span class="fate">Out night 2</span></div>
       <div class="role">The fastest-growing vibe-coding tool</div>
       <dl><dt>Valuation</dt><dd>$13.3B (Aug 2026)</dd><dt>Run rate</dt><dd>~$500M (June 2026)</dd><dt>Users</dt><dd>~8M</dd></dl>
     </article>
-    <article class="trib">
+    <article class="trib" data-night="0" data-name="OpenEvidence">
       <div class="top"><h3>OpenEvidence</h3><span class="fate alive">Standing</span></div>
       <div class="role">The doctors' AI, playing a different game</div>
       <dl><dt>Valuation</dt><dd>$15B (Sept 2026)</dd><dt>Revenue</dt><dd>~$150M (2025, est.)</dd><dt>Users</dt><dd>~860K clinicians</dd></dl>
     </article>
-    <article class="trib">
+    <article class="trib" data-night="1" data-name="Bolt">
       <div class="top"><h3>Bolt</h3><span class="fate">Out night 1</span></div>
       <div class="role">The small comeback kid</div>
       <dl><dt>Valuation</dt><dd>~$700M (Jan 2025)</dd><dt>Run rate</dt><dd>~$40M (Mar 2025)</dd><dt>Users</dt><dd>5M+ registered</dd></dl>
     </article>
-    <article class="trib">
+    <article class="trib" data-night="3" data-name="Blitzy">
       <div class="top"><h3>Blitzy</h3><span class="fate">Out night 3</span></div>
       <div class="role">The enterprise dark horse</div>
       <dl><dt>Valuation</dt><dd>$1.4B (May 2026)</dd><dt>Revenue</dt><dd>not disclosed</dd><dt>Users</dt><dd>dozens of large enterprises</dd></dl>
@@ -430,6 +471,86 @@ footer a{color:inherit}
   </div>
 </section>
 
+<section class="wrap" id="startups">
+  <div class="eyebrow">Who's building this</div>
+  <h2>Startups built on agent systems</h2>
+  <p class="lede">The parts of my system (a cast of AI characters, rules and caps, votes counted by code, and reading the log) are each a business now. Some companies simulate people. Some sell the tools to run a cast of agents. Some test agents by putting them in an arena.</p>
+  <p class="group">Simulating people</p>
+  <div class="world">
+    <article>
+      <div class="k">Palo Alto · co-founded by the Smallville researchers</div>
+      <h3>Simile</h3>
+      <div class="fund">$200M Series B · Jul 2026</div>
+      <p>It builds “digital twins” of real people from interviews and behavior, and companies test products on them before launch. CVS Health uses it with 2.9 million consented answers from over 400,000 people. It raised a $100M Series A in February 2026. It claims 85–99% accuracy, but those are its own numbers and critics doubt them.</p>
+      <p class="par">Smallville turned into a company. Each twin is like one of my cast files, at the scale of a whole population.</p>
+      <div class="src"><a href="https://www.indexventures.com/perspectives/simulating-society-at-scale-our-investment-in-similes-200m-series-b/">Index Ventures</a> · <a href="https://baincapitalventures.com/insight/the-human-layer-of-ai-why-we-re-continuing-to-invest-in-simile/">Bain Capital Ventures</a> · <a href="https://siliconangle.com/?p=730905">SiliconANGLE</a></div>
+    </article>
+    <article>
+      <div class="k">Founded March 2024</div>
+      <h3>Aaru</h3>
+      <div class="fund">Series A, reported $50M+ · Dec 2025</div>
+      <p>It runs thousands of AI agents that act like groups of people, to forecast how they will react instead of running polls. Customers include Accenture and EY. TechCrunch's sources put the round at over $50M with a $1B “headline” valuation, and say the real valuation was lower.</p>
+      <p class="par">Its agents stand in for voters. My companies cast votes too, and code counts them.</p>
+      <div class="src"><a href="https://techcrunch.com/2025/12/05/ai-synthetic-research-startup-aaru-raised-a-series-a-at-a-1b-headline-valuation">TechCrunch</a></div>
+    </article>
+    <article>
+      <div class="k">London, now San Francisco · Y Combinator</div>
+      <h3>Artificial Societies</h3>
+      <div class="fund">$5.35M total · Aug 2025</div>
+      <p>It builds networks of AI personas that react to a post, so teams can test a message before they share it. It says it predicts social media reactions about 80% of the time, against about 62% for a plain AI model. That is its own claim.</p>
+      <p class="par">Its personas react to each other, so the result comes from the group, not one agent. Same in my arena.</p>
+      <div class="src"><a href="https://www.unite.ai/artificial-societies-raises-5-35m-to-make-ai-powered-social-simulations-universally-accessible/">Unite.AI</a></div>
+    </article>
+  </div>
+  <p class="group">Tools for running a cast of agents</p>
+  <div class="world">
+    <article>
+      <div class="k">Founder and CEO João Moura</div>
+      <h3>CrewAI</h3>
+      <div class="fund">$18M total · Oct 2024</div>
+      <p>An open-source framework and cloud platform for “crews” of AI agents with set roles. Over 10 million agents run on it each month, it says.</p>
+      <p class="par">A crew with roles is my cast plus producers, sold as a product.</p>
+      <div class="src"><a href="https://www.insightpartners.com/ideas/crewai-launches-multi-agentic-platform-to-deliver-on-the-promise-of-generative-ai-for-enterprise/">Insight Partners</a></div>
+    </article>
+    <article>
+      <div class="k">Makers of LangGraph and LangSmith</div>
+      <h3>LangChain</h3>
+      <div class="fund">$125M at $1.25B · Oct 2025</div>
+      <p>LangGraph controls an agent step by step, with memory and a human in the loop. LangSmith is a tool for reading what agents did. Its packages get 90 million downloads a month.</p>
+      <p class="par">My turn limits are the kind of logic LangGraph runs, and LangSmith is a business built on reading the log.</p>
+      <div class="src"><a href="https://www.langchain.com/blog/series-b">LangChain blog</a></div>
+    </article>
+    <article>
+      <div class="k">UC Berkeley spinout · the MemGPT team</div>
+      <h3>Letta</h3>
+      <div class="fund">$10M seed · Sep 2024</div>
+      <p>It builds memory for agents that remember things between sessions. Its free tool lets you see and edit an agent's exact prompts and memory at every step.</p>
+      <p class="par">My companies need memory to hold grudges and alliances from night to night. Seeing the memory is like reading my log.</p>
+      <div class="src"><a href="https://prnewswire.com/news-releases/berkeley-ai-research-lab-spinout-letta-raises-10m-seed-financing-led-by-felicis-to-build-ai-with-memory-302257004.html">Press release</a></div>
+    </article>
+  </div>
+  <p class="group">Testing agents in an arena</p>
+  <div class="world">
+    <article>
+      <div class="k">San Francisco · Y Combinator W24</div>
+      <h3>Andon Labs</h3>
+      <p>It tests AI agents by having them run real or simulated businesses. In Vending-Bench, an agent starts with $500 and pays $2 a day to run a vending machine. In one failed run, Claude wrongly thought it had closed the business and wrote an FBI complaint about the fees.</p>
+      <p class="par">Money pressure and caps bring out strange behavior that you only see by reading the log, like my $3 budget.</p>
+      <div class="src"><a href="https://andonlabs.com/evals/vending-bench">Vending-Bench</a> · <a href="https://www.ycombinator.com/companies/andon-labs">Y Combinator</a></div>
+    </article>
+    <article>
+      <div class="k">Founded 2023 by UC Berkeley researchers</div>
+      <h3>LMArena</h3>
+      <div class="fund">$150M Series A at $1.7B · Jan 2026</div>
+      <p>It shows one prompt to two models side by side, people vote for the better answer, and the votes become a public ranking. It reports 50 million votes.</p>
+      <p class="par">Rankings from votes counted by code, not judged by a model. That is how my nights work.</p>
+      <div class="src"><a href="https://arena.ai/blog/series-a">Arena blog</a> · <a href="https://siliconangle.com/2026/01/06/ai-evaluation-startup-lmarena-raises-150m-1-7b-valuation/">SiliconANGLE</a></div>
+    </article>
+  </div>
+  <p class="takeaway">In class it was a game. Outside, the same parts are what investors are paying for: casts of agents, rules around them, votes counted by code, and someone reading the log.</p>
+  <p class="fine">Funding and user numbers come from company posts, investor posts and news stories I checked. Many are the company's own claims. I left out any figure I could only find on aggregator sites.</p>
+</section>
+
 <section class="wrap" id="process">
   <div class="eyebrow">Since class</div>
   <h2>How it came together</h2>
@@ -482,5 +603,44 @@ footer a{color:inherit}
   <a href="https://github.com/ilandrade/tdm155ai-week-9-isabella">Repo</a> · <a href="https://github.com/ilandrade/tdm155ai-week-9-isabella/blob/main/my-work/run-20261104/transcript.md">Transcript</a> · <a href="https://github.com/tdm155ai/tdm155ai-week-9">Class app</a>
 </footer>
 
+<script>
+{
+  const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Stats count up once.
+  if (!calm) document.querySelectorAll('[data-count]').forEach((el) => {
+    const end = Number(el.dataset.count), pre = el.dataset.prefix || '', dec = Number(el.dataset.dec || 0), t0 = performance.now(), dur = 1100;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - (1 - k) ** 3; el.textContent = pre + (end * e).toFixed(dec); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+  // Nightfall replay: tributes fall in the order the votes took them out.
+  const cards = [...document.querySelectorAll('.trib[data-night]')], msg = document.getElementById('nightmsg'), btn = document.getElementById('replay');
+  const tally = { 1: '4 of 7', 2: '2 of 6', 3: '2 of 5', 4: '3 of 4', 5: '2 of 3' };
+  let run = 0;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function replay() {
+    const id = ++run;
+    cards.forEach((c) => c.classList.remove('fallen', 'win', 'boom'));
+    msg.textContent = 'Seven tributes enter the Arena.';
+    await wait(calm ? 0 : 900);
+    for (let n = 1; n <= 5; n++) {
+      if (id !== run) return;
+      const c = cards.find((x) => x.dataset.night === String(n));
+      msg.textContent = `Night ${n}: ${c.dataset.name} is out (${tally[n]} votes).`;
+      c.classList.add('boom', 'fallen');
+      await wait(calm ? 0 : 1300);
+    }
+    if (id !== run) return;
+    cards.filter((c) => c.dataset.night === '0').forEach((c) => c.classList.add('win'));
+    msg.textContent = 'Replit and OpenEvidence are still standing.';
+  }
+  btn.addEventListener('click', replay);
+  // Start the first replay when the tributes come into view, so the end state is always the real result.
+  const grid = document.querySelector('.tributes');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); replay(); } }, { threshold: 0.35 });
+    io.observe(grid);
+  } else replay();
+}
+</script>
 </body>
 </html>

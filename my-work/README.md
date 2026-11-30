@@ -2,7 +2,7 @@
 
 Week 9 (2026-11-04) was agents, systems, and orchestration: design the conditions for agents to interact, run them, and see what happens. I made my own cast system, ran it, and changed one of the starters.
 
-A page version of this write-up, with the vote table and timeline, is at https://ilandrade.github.io/tdm155ai-week-9-isabella/.
+A page version of this write-up, with the vote table and timeline, is at https://claude.ai/artifact/Hc7cvwkkt9iMWU2C2NLCtB.
 
 ## The system
 

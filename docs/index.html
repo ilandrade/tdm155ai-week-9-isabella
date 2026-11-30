@@ -77,6 +77,7 @@ header h1 em{color:var(--ember)}
 .world p{margin:0;color:var(--muted);font-size:15.5px}
 .world .par{color:var(--ink);border-left:3px solid var(--ember);padding-left:12px;margin-top:4px}
 .world .src{font:400 12.5px/1.6 var(--mono);margin-top:auto;padding-top:8px}
+@media (min-width:760px){.world article:last-child:nth-child(odd){grid-column:1/-1}}
 .group{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--ember);margin:34px 0 0}
 
 /* stats */
@@ -100,6 +101,8 @@ header h1 em{color:var(--ember)}
 .trib dt{font:400 12px/1.8 var(--mono);color:var(--muted)}
 .trib dd{margin:0}
 .note{font-size:14px;color:var(--muted);margin-top:14px}
+/* a lone last card spans the row instead of leaving an empty gap beside it */
+@media (min-width:940px){.trib:last-child:nth-child(3n+1){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}.trib:last-child:nth-child(3n+1) .top,.trib:last-child:nth-child(3n+1) .role{grid-column:1}.trib:last-child:nth-child(3n+1) dl{grid-column:2;grid-row:1/span 2;margin:0}}
 
 /* how it plays */
 .loop{display:grid;gap:10px;grid-template-columns:1fr;margin:26px 0 8px;counter-reset:s}

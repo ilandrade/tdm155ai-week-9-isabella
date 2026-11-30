@@ -2,6 +2,8 @@
 
 Week 9 (2026-11-04) was agents, systems, and orchestration: design the conditions for agents to interact, run them, and see what happens. I made my own cast system, ran it, and changed one of the starters.
 
+A page version of this write-up, with the vote table and timeline, is at https://ilandrade.github.io/tdm155ai-week-9-isabella/.
+
 ## The system
 
 [`systems/startup-hunger-games/`](../systems/startup-hunger-games/README.md) is a cast remix in the spirit of the class's Divine Villa, inspired by *The Hunger Games*. Seven AI companies are tributes in an arena, fighting for the next round of capital: OpenAI, Claude, Replit, Lovable, OpenEvidence, Bolt, and Blitzy.

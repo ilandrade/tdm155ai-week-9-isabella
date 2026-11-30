@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Startup Hunger Games</title>
+<meta name="description" content="Isabella Andrade, TDM 155AI week 9: an agent system where seven AI companies fight for one round of capital, how it was built in class, and what happened when it ran.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5efe4; --paper-2:#ece3d3; --ink:#1c1915; --muted:#5f574c; --line:#d8ccb8;
+  --ember:#b4431b; --gold:#a97c22; --coal:#221d18; --card:#fbf7f0; --out:#9a8f80;
+  --serif:"Instrument Serif",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#14110e; --paper-2:#1d1914; --ink:#eee6d8; --muted:#a69a88; --line:#3a332a;
+    --ember:#ec7a4c; --gold:#d6aa50; --coal:#0c0a08; --card:#1a1612; --out:#6f665a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#14110e; --paper-2:#1d1914; --ink:#eee6d8; --muted:#a69a88; --line:#3a332a;
+  --ember:#ec7a4c; --gold:#d6aa50; --coal:#0c0a08; --card:#1a1612; --out:#6f665a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--sans)}
+a{color:var(--ember);text-underline-offset:3px}
+code{font:400 .88em var(--mono);background:var(--paper-2);padding:1px 5px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+@media (min-width:720px){.wrap{padding:0 32px}}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(34px,5vw,48px);margin:10px 0 18px}
+h3{font-size:28px}
+p{margin:0 0 14px}
+.lede{font-size:19px;color:var(--muted);max-width:660px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+
+header{padding:56px 0 48px}
+header h1{font-size:clamp(48px,9vw,96px);margin:16px 0 18px}
+header h1 em{color:var(--ember)}
+.byline{font:400 14px/1.5 var(--mono);color:var(--muted);margin-top:20px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.btn{transition:transform .15s}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:34px}
+@media (min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stats div{background:var(--card);padding:16px 18px}
+.stats b{display:block;font:400 36px/1 var(--serif)}
+.stats span{font:400 12.5px/1.4 var(--mono);color:var(--muted)}
+
+/* tributes */
+.tributes{display:grid;gap:14px;grid-template-columns:1fr;margin-top:26px}
+@media (min-width:640px){.tributes{grid-template-columns:1fr 1fr}}
+@media (min-width:940px){.tributes{grid-template-columns:repeat(3,1fr)}}
+.trib{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.trib .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.trib h3{font-size:30px}
+.trib .fate{font:500 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;padding:5px 8px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);color:var(--muted)}
+.trib .fate.alive{background:var(--ember);color:var(--paper);border-color:var(--ember)}
+.trib .role{font-style:italic;font-family:var(--serif);font-size:19px;color:var(--ink)}
+.trib dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:6px 0 0;font-size:14.5px}
+.trib dt{font:400 12px/1.8 var(--mono);color:var(--muted)}
+.trib dd{margin:0}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+
+/* how it plays */
+.loop{display:grid;gap:10px;grid-template-columns:1fr;margin:26px 0 8px;counter-reset:s}
+@media (min-width:760px){.loop{grid-template-columns:repeat(4,1fr)}}
+.loop div{counter-increment:s;padding:16px;border-radius:12px;background:var(--paper-2)}
+.loop div::before{content:"0" counter(s);display:block;font:500 12px/1 var(--mono);color:var(--ember);margin-bottom:8px}
+.loop b{display:block;font-weight:600}
+.loop span{color:var(--muted);font-size:15px}
+.cols{display:grid;gap:18px;grid-template-columns:1fr;margin-top:26px}
+@media (min-width:760px){.cols{grid-template-columns:repeat(3,1fr)}}
+.box{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--card)}
+.box h3{font-size:24px;margin-bottom:8px}
+.box p{color:var(--muted);font-size:15.5px;margin:0}
+
+/* votes */
+.tablewrap{overflow-x:auto;margin-top:26px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table.votes{border-collapse:collapse;width:100%;min-width:620px;font-size:14.5px}
+.votes th,.votes td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.votes thead th{font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:var(--paper-2)}
+.votes tbody th{font-weight:600;white-space:nowrap}
+.votes td.gone{color:var(--out)}
+.votes td.hit{color:var(--ember);font-weight:600}
+.votes tfoot td,.votes tfoot th{font:500 13px/1.4 var(--mono);border-bottom:0;background:var(--paper-2)}
+.votes tfoot td{color:var(--ember)}
+.legend{font:400 13px/1.5 var(--mono);color:var(--muted);margin-top:10px}
+
+/* nights */
+.nights{display:grid;gap:14px;grid-template-columns:1fr;margin-top:30px}
+.night{display:grid;gap:6px 22px;grid-template-columns:1fr;border-left:3px solid var(--ember);padding:4px 0 4px 18px}
+@media (min-width:760px){.night{grid-template-columns:150px 1fr}}
+.night .n{font:500 13px/1.5 var(--mono);color:var(--ember)}
+.night .n b{display:block;font:400 26px/1.1 var(--serif);color:var(--ink)}
+.night blockquote{margin:0;font-family:var(--serif);font-size:21px;line-height:1.35}
+.night cite{display:block;font:normal 400 13px/1.5 var(--mono);color:var(--muted);margin-top:6px}
+
+.findings{display:grid;gap:18px;grid-template-columns:1fr;margin-top:10px}
+@media (min-width:760px){.findings{grid-template-columns:1fr 1fr}}
+.quote{border-left:3px solid var(--gold);padding:4px 0 4px 16px;font-family:var(--serif);font-size:22px;line-height:1.3;margin:20px 0}
+
+/* timeline */
+.timeline{list-style:none;margin:28px 0 0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.timeline li{position:relative;padding:0 0 34px 36px}
+.timeline li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--ember)}
+.timeline li.big::before{background:var(--ember)}
+.timeline .when{font:500 13px/1.4 var(--mono);color:var(--ember)}
+.timeline h3{font-size:26px;margin:4px 0 8px}
+.timeline p{color:var(--muted);max-width:700px}
+.guesses{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.guesses span{font:400 12.5px/1 var(--mono);padding:7px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--card)}
+.guesses span.yes{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+footer{padding:40px 0 56px;border-top:1px solid var(--line);font:400 14px/1.7 var(--mono);color:var(--muted)}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="eyebrow">TDM 155AI · Week 9 · Agent systems</div>
+  <h1>The Startup <em>Hunger&nbsp;Games</em></h1>
+  <p class="lede">Week 9 was about agent systems: you set up the conditions for several AI agents to interact, run them, and see what happens. I made a system where seven AI companies are tributes in an arena, fighting for one round of investor money. Each night they vote in private on which rival is the worst bet. This page covers how I built it in class and what happened when it ran.</p>
+  <div class="btns">
+    <a class="btn solid" href="#run">What happened</a>
+    <a class="btn" href="https://github.com/ilandrade/tdm155ai-week-9-isabella/blob/main/my-work/run-20261104/transcript.md">Full transcript</a>
+    <a class="btn" href="https://github.com/ilandrade/tdm155ai-week-9-isabella/tree/main/systems/startup-hunger-games">The system's files</a>
+  </div>
+  <div class="byline">Isabella Andrade · November 2026 · <a href="https://github.com/ilandrade/tdm155ai-week-9-isabella">source on GitHub</a></div>
+
+  <div class="stats">
+    <div><b>7</b><span>companies as tributes</span></div>
+    <div><b>5</b><span>nights of private votes</span></div>
+    <div><b>62</b><span>model calls in the class run</span></div>
+    <div><b>$0.81</b><span>spent, under a $3.00 ceiling</span></div>
+  </div>
+</header>
+
+<section class="wrap" id="cast">
+  <div class="eyebrow">The tributes</div>
+  <h2>Seven companies, one round of capital</h2>
+  <p class="lede">Each company is its own agent, with its own file: founding date, product, users, revenue, valuation, weak spots, what it wants, and who its rivals are. All of them see the same public dossier of headline numbers, and they're told never to invent figures.</p>
+
+  <div class="tributes">
+    <article class="trib">
+      <div class="top"><h3>OpenAI</h3><span class="fate">Out night 4</span></div>
+      <div class="role">The famous incumbent, under pressure</div>
+      <dl><dt>Valuation</dt><dd>$852B (Mar 2026)</dd><dt>Run rate</dt><dd>~$50B (Sept 2026)</dd><dt>Users</dt><dd>1B+ weekly</dd></dl>
+    </article>
+    <article class="trib">
+      <div class="top"><h3>Claude</h3><span class="fate">Out night 5</span></div>
+      <div class="role">The new front-runner, everyone's target</div>
+      <dl><dt>Valuation</dt><dd>$965B (May 2026)</dd><dt>Run rate</dt><dd>$65B+ (July 2026)</dd><dt>Users</dt><dd>not disclosed</dd></dl>
+    </article>
+    <article class="trib">
+      <div class="top"><h3>Replit</h3><span class="fate alive">Standing</span></div>
+      <div class="role">The veteran coding platform</div>
+      <dl><dt>Valuation</dt><dd>$9B (Mar 2026)</dd><dt>Run rate</dt><dd>~$525M (Apr 2026)</dd><dt>Users</dt><dd>50M+ total</dd></dl>
+    </article>
+    <article class="trib">
+      <div class="top"><h3>Lovable</h3><span class="fate">Out night 2</span></div>
+      <div class="role">The fastest-growing vibe-coding tool</div>
+      <dl><dt>Valuation</dt><dd>$13.3B (Aug 2026)</dd><dt>Run rate</dt><dd>~$500M (June 2026)</dd><dt>Users</dt><dd>~8M</dd></dl>
+    </article>
+    <article class="trib">
+      <div class="top"><h3>OpenEvidence</h3><span class="fate alive">Standing</span></div>
+      <div class="role">The doctors' AI, playing a different game</div>
+      <dl><dt>Valuation</dt><dd>$15B (Sept 2026)</dd><dt>Revenue</dt><dd>~$150M (2025, est.)</dd><dt>Users</dt><dd>~860K clinicians</dd></dl>
+    </article>
+    <article class="trib">
+      <div class="top"><h3>Bolt</h3><span class="fate">Out night 1</span></div>
+      <div class="role">The small comeback kid</div>
+      <dl><dt>Valuation</dt><dd>~$700M (Jan 2025)</dd><dt>Run rate</dt><dd>~$40M (Mar 2025)</dd><dt>Users</dt><dd>5M+ registered</dd></dl>
+    </article>
+    <article class="trib">
+      <div class="top"><h3>Blitzy</h3><span class="fate">Out night 3</span></div>
+      <div class="role">The enterprise dark horse</div>
+      <dl><dt>Valuation</dt><dd>$1.4B (May 2026)</dd><dt>Revenue</dt><dd>not disclosed</dd><dt>Users</dt><dd>dozens of large enterprises</dd></dl>
+    </article>
+  </div>
+  <p class="note">Figures are from press reports and company announcements as of November 2026. Many are estimates or company-reported, not audited. Sources are listed in the system's <a href="https://github.com/ilandrade/tdm155ai-week-9-isabella/blob/main/systems/startup-hunger-games/README.md">README</a>. The whole thing is satire.</p>
+</section>
+
+<section class="wrap" id="rules">
+  <div class="eyebrow">How it plays</div>
+  <h2>Pitch, shock, nightfall, repeat</h2>
+  <p class="lede">I based it on the Divine Villa, one of the class's starter systems, where a cast of characters talks in public, confesses in private, and gets voted out. I swapped in my own cast, producers, and rules.</p>
+
+  <div class="loop">
+    <div><b>Pitch</b><span>Each tribute still standing speaks once: pitch, attack, ally or bluff. It can also give a private confessional to the camera.</span></div>
+    <div><b>Shock</b><span>The Head Gamemaker throws in a market shock or a pitch challenge, like a GPU drought or a leaked acquisition memo.</span></div>
+    <div><b>Nightfall</b><span>The Arena Host calls night. Each tribute tells the investors, in private, which rival is the worst bet.</span></div>
+    <div><b>Count</b><span>The code counts the votes, not a model. The tribute named most is out. A tie keeps everyone in.</span></div>
+  </div>
+
+  <div class="cols">
+    <div class="box">
+      <h3>Cast</h3>
+      <p>Seven tributes, one file each in <code>cast/</code>. They speak in character and can only use figures from the dossier or their own file.</p>
+    </div>
+    <div class="box">
+      <h3>Producers</h3>
+      <p>The Head Gamemaker raises the stakes after each round but can't knock anyone out. The Arena Host runs the five nights of votes.</p>
+    </div>
+    <div class="box">
+      <h3>Observer</h3>
+      <p>The Arena Commentator watches the whole game and writes a recap at the end. There's a six-round limit and a $3.00 cost ceiling.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="run">
+  <div class="eyebrow">The class run · November 4</div>
+  <h2>Who voted for whom</h2>
+  <p class="lede">I ran it live in class with Claude Sonnet 5.5 playing every part. Five nights took seven tributes down to two. Each row shows who a tribute named on each night.</p>
+
+  <div class="tablewrap">
+    <table class="votes">
+      <thead><tr><th scope="col">Voter</th><th scope="col">Night 1</th><th scope="col">Night 2</th><th scope="col">Night 3</th><th scope="col">Night 4</th><th scope="col">Night 5</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">OpenAI</th><td>Claude</td><td>Claude</td><td>Claude</td><td>Replit*</td><td class="gone">out</td></tr>
+        <tr><th scope="row">Claude</th><td>OpenAI</td><td>OpenAI</td><td>OpenAI</td><td class="hit">OpenAI</td><td>Replit</td></tr>
+        <tr><th scope="row">Replit</th><td class="hit">Bolt</td><td class="hit">Lovable</td><td class="hit">Blitzy</td><td class="hit">OpenAI</td><td class="hit">Claude</td></tr>
+        <tr><th scope="row">Lovable</th><td class="hit">Bolt</td><td>Replit</td><td class="gone">out</td><td class="gone">out</td><td class="gone">out</td></tr>
+        <tr><th scope="row">OpenEvidence</th><td class="hit">Bolt</td><td>Blitzy</td><td class="hit">Blitzy</td><td class="hit">OpenAI</td><td class="hit">Claude</td></tr>
+        <tr><th scope="row">Bolt</th><td>Lovable</td><td class="gone">out</td><td class="gone">out</td><td class="gone">out</td><td class="gone">out</td></tr>
+        <tr><th scope="row">Blitzy</th><td class="hit">Bolt</td><td class="hit">Lovable</td><td>Replit</td><td class="gone">out</td><td class="gone">out</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Out</th><td>Bolt · 4 of 7</td><td>Lovable · 2 of 6</td><td>Blitzy · 2 of 5</td><td>OpenAI · 3 of 4</td><td>Claude · 2 of 3</td></tr></tfoot>
+    </table>
+  </div>
+  <p class="legend">Highlighted: the vote went to the tribute who went out that night. *OpenAI's night 4 vote was cut off mid-sentence in the log; it was against Replit.</p>
+
+  <div class="nights">
+    <div class="night">
+      <div class="n">Night 1<b>Bolt</b></div>
+      <blockquote>“Its numbers are the oldest and smallest on the board … so it's the weakest bet for a round that has to carry a company through the next stretch.”<cite>Replit, in private</cite></blockquote>
+    </div>
+    <div class="night">
+      <div class="n">Night 2<b>Lovable</b></div>
+      <blockquote>“Lovable is selling a front end at a $13.3B valuation on about $500M run rate … it's the priciest bet on the board.”<cite>Replit, in private</cite></blockquote>
+    </div>
+    <div class="night">
+      <div class="n">Night 3<b>Blitzy</b></div>
+      <blockquote>“Blitzy has still shown no revenue, no user count and only a self-reported benchmark, so the investors would be funding a claim they can't verify.”<cite>OpenEvidence, in private</cite></blockquote>
+    </div>
+    <div class="night">
+      <div class="n">Night 4<b>OpenAI</b></div>
+      <blockquote>“OpenAI is the one rival that could build a health product and wipe out a specialist, and its headline figure needed a correction on camera.”<cite>OpenEvidence, in private</cite></blockquote>
+    </div>
+    <div class="night">
+      <div class="n">Night 5<b>Claude</b></div>
+      <blockquote>“Claude carries a $965B valuation on a $65B+ run rate dated July, so a round has to stretch furthest to cover it.”<cite>Replit, in private</cite></blockquote>
+    </div>
+  </div>
+
+  <h3 style="margin-top:44px">Round 6: two left</h3>
+  <p style="color:var(--muted);max-width:700px;margin-top:8px">With only Replit and OpenEvidence left, Replit offered to split the round, and OpenEvidence agreed (but turned down Replit's hosting offer). There were no more votes to hold, so I pressed Stop there, after 62 model calls and $0.81. That means the Arena Commentator never wrote its recap.</p>
+</section>
+
+<section class="wrap" id="noticed">
+  <div class="eyebrow">What I noticed</div>
+  <h2>The giants took each other out</h2>
+  <div class="findings">
+    <div>
+      <p>OpenAI and Claude spent the first three nights voting for each other, so neither vote ever counted. Meanwhile the smaller tributes picked off whoever had the weakest numbers that night. Once only four were left, the giants were the obvious targets, and they went out one after the other.</p>
+      <p>The two survivors were the ones playing a different game. Replit stayed the steady platform, and OpenEvidence kept saying it wasn't in the coding fight at all. Replit voted with the majority on all five nights.</p>
+    </div>
+    <div>
+      <p>Dates turned into a weapon. Bolt went out first because its figures were from early 2025, the oldest in the dossier. After that, the Gamemaker made everyone put a date on their numbers, and most private votes after that pointed at a rival's dated, forecast or missing figure. OpenAI's on-camera correction of its run rate followed it until night 4.</p>
+      <p class="quote">The cast kept to the dossier. When a number was missing, like Blitzy's revenue, they used the gap against it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="process">
+  <div class="eyebrow">Since class</div>
+  <h2>How it came together</h2>
+  <p class="lede">Most of the work happened in the second half of the November 4 class, using my own copy of the class app.</p>
+
+  <ol class="timeline">
+    <li>
+      <div class="when">Nov 4 · 2:20 pm</div>
+      <h3>Try the simplest starter</h3>
+      <p>The first starter is a loop: one agent guesses a favorite color, a judge says yes or no, and it stops when it's right or after ten guesses. With the answer set to purple, it got it on guess 4. I changed the answer to turquoise, and the next run used up all ten guesses and ended on teal, one shade away. With the limit raised to 20 for one run, it found turquoise on guess 13.</p>
+      <div class="guesses"><span>blue</span><span>green</span><span>red</span><span>purple</span><span>orange</span><span>yellow</span><span>pink</span><span>black</span><span>white</span><span>brown</span><span>teal</span><span>gray</span><span class="yes">turquoise</span></div>
+      <p>The repo keeps turquoise as the answer and the limit at ten.</p>
+    </li>
+    <li>
+      <div class="when">Nov 4 · 2:25 pm</div>
+      <h3>Watch the Divine Villa</h3>
+      <p>Next I ran the Divine Villa, with eight Greek gods, modern producers, and secret traitors. First I ran it as a free rehearsal with stand-in lines to see the flow, then live. The live run played all five rounds for $0.67.</p>
+    </li>
+    <li class="big">
+      <div class="when">Nov 4 · 2:37 pm</div>
+      <h3>Make my own cast</h3>
+      <p>Using the Villa as the model, I made The Startup Hunger Games. It has seven company files with real figures, a Head Gamemaker, an Arena Host, an Arena Commentator, and a rules file with six rounds, confessionals, nightly votes, and a $3.00 ceiling.</p>
+    </li>
+    <li class="big">
+      <div class="when">Nov 4 · 2:40 pm</div>
+      <h3>Run it live</h3>
+      <p>Five nights, five eliminations, and two tributes splitting the round. I stopped it in round 6, about five minutes in.</p>
+    </li>
+    <li>
+      <div class="when">Nov 28</div>
+      <h3>Package it as its own repo</h3>
+      <p>I moved the system out of the class clone into this repo. I also turned the raw run log into a readable transcript and wrote a README explaining what I made.</p>
+    </li>
+    <li>
+      <div class="when">Nov 29</div>
+      <h3>This page</h3>
+      <p>This page is served from the repo's <code>docs/</code> folder on GitHub Pages, so the run can be read without cloning anything.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="wrap" id="try">
+  <div class="eyebrow">Run it yourself</div>
+  <h2>Clone, rehearse, run</h2>
+  <p class="lede">The system runs inside the class app. Clone the repo, add an <code>OPENROUTER_API_KEY</code> to <code>.env</code>, then <code>cd nextjs &amp;&amp; pnpm install &amp;&amp; pnpm dev</code>. Open <code>/systems</code> and pick The Startup Hunger Games under Your systems. Rehearse is free. Run it costs about $1.</p>
+</section>
+
+<footer class="wrap">
+  Isabella Andrade · TDM 155AI, Fall 2026<br>
+  <a href="https://github.com/ilandrade/tdm155ai-week-9-isabella">Repo</a> · <a href="https://github.com/ilandrade/tdm155ai-week-9-isabella/blob/main/my-work/run-20261104/transcript.md">Transcript</a> · <a href="https://github.com/tdm155ai/tdm155ai-week-9">Class app</a>
+</footer>
+
+</body>
+</html>

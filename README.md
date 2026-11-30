@@ -2,6 +2,8 @@
 
 **My week 9 work is in [`my-work/`](my-work/README.md):** *The Startup Hunger Games*, my own agent system (seven AI companies as tributes, a Gamemaker, an Arena Host, private elimination votes) in [`systems/startup-hunger-games/`](systems/startup-hunger-games/README.md), and the transcript of its run in class on November 4.
 
+**Read it as a page:** https://ilandrade.github.io/tdm155ai-week-9-isabella/ (the system, who voted for whom each night, and how it came together; source in [`docs/`](docs/index.html)).
+
 The rest of this repository is the class app from [tdm155ai/tdm155ai-week-9](https://github.com/tdm155ai/tdm155ai-week-9) (copied at commit `15ff0b2`). The only class files changed are the favorite-color starter's answer and its test. Its README follows.
 
 ---

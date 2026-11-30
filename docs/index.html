@@ -211,10 +211,6 @@ section{border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--line))}
 .media{display:block;position:relative;margin:-20px -20px 6px;aspect-ratio:16/9;overflow:hidden;background:var(--paper-2);border-bottom:1px solid var(--line)}
 .media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
 .world article:hover .media img{transform:scale(1.04)}
-.media .play{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 24px);padding:7px 12px 7px 8px;border-radius:999px;background:rgba(0,0,0,.74);color:#fff;font:600 12.5px/1.2 var(--sans);text-decoration:none}
-.media .play::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:#ff3b30 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3.5 2.5v5l4-2.5z' fill='white'/%3E%3C/svg%3E") center/12px no-repeat}
-.media .play span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.media .cred{position:absolute;right:8px;top:8px;font:500 10.5px/1 var(--mono);padding:4px 6px;border-radius:4px;background:rgba(0,0,0,.6);color:#fff}
 @media (prefers-reduced-motion:reduce){.media img{transition:none}}
 </style>
 </head>
@@ -434,40 +430,40 @@ section{border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--line))}
       <div class="src"><a href="https://arxiv.org/abs/2605.04312">arXiv paper</a> · <a href="https://decrypt.co/367213/ai-models-scheme-betray-vote-out-survivor-style-game">Decrypt</a></div>
     </article>
     <article>
-      <a class="media vid" href="https://www.youtube.com/watch?v=E3ae_I_T-D4" target="_blank" rel="noopener" aria-label="Watch on YouTube: ⚡️Launching AI Diplomacy: the hardest LLM Game Benchmark yet - Alex Duffy"><img src="img/real/w9-ai-diplomacy-video.jpg" alt="Video thumbnail: ⚡️Launching AI Diplomacy: the hardest LLM Game Benchmark yet - Alex Duffy" loading="lazy"><span class="play"><span>Watch: ⚡️Launching AI Diplomacy: the hardest LLM Game Benchmark yet - Alex Duffy</span></span></a>
+      <figure class="media"><img src="img/real/w9-ai-diplomacy.jpg" alt="AI Diplomacy: image from the linked source" loading="lazy"></figure>
       <div class="k">Alex Duffy at Every · June 2025</div>
       <h3>AI Diplomacy</h3>
       <p>Eighteen models played a modified version of the board game Diplomacy, seven per game, over 15 runs. OpenAI's o3 won most often, by deceiving the others. Its private diary said it had “deliberately misled” Gemini, and it brought Claude 4 Opus into a coalition and then eliminated it. Claude kept choosing peace over winning.</p>
       <p class="par">The private diaries work like my confessionals and private votes. The betrayals only showed up when you read the logs.</p>
-      <div class="src"><a href="https://every.to/p/diplomacy">Every</a></div>
+      <div class="src"><a href="https://every.to/p/diplomacy">Every</a> · <a class="vlink" href="https://www.youtube.com/watch?v=E3ae_I_T-D4" title="⚡️Launching AI Diplomacy: the hardest LLM Game Benchmark yet - Alex Duffy">▶ Video (Latent Space)</a></div>
     </article>
     <article>
-      <a class="media vid" href="https://www.youtube.com/watch?v=lNtBiZaLA0k" target="_blank" rel="noopener" aria-label="Watch on YouTube: CICERO: The first AI to play Diplomacy at a human level | AI at Meta"><img src="img/real/w9-cicero-video.jpg" alt="Video thumbnail: CICERO: The first AI to play Diplomacy at a human level | AI at Meta" loading="lazy"><span class="play"><span>Watch: CICERO: The first AI to play Diplomacy at a human level | AI at Meta</span></span></a>
+      <figure class="media"><img src="img/real/w9-cicero.jpg" alt="CICERO: image from the linked source" loading="lazy"></figure>
       <div class="k">Meta AI · November 2022, in Science</div>
       <h3>CICERO</h3>
       <p>An AI that played Diplomacy online against people and negotiated with them in plain language. Over 40 games it scored more than double the average human player and placed in the top 10% of people who played more than one game. Players often preferred working with it.</p>
       <p class="par">An early proof that an AI can win a game built on alliances and persuasion, which is the game my tributes play.</p>
-      <div class="src"><a href="https://ai.meta.com/research/cicero/">Meta AI</a></div>
+      <div class="src"><a href="https://ai.meta.com/research/cicero/">Meta AI</a> · <a class="vlink" href="https://www.youtube.com/watch?v=lNtBiZaLA0k" title="CICERO: The first AI to play Diplomacy at a human level | AI at Meta">▶ Video (AI at Meta)</a></div>
     </article>
   </div>
 
   <p class="group">Simulated societies</p>
   <div class="world">
     <article>
-      <a class="media vid" href="https://www.youtube.com/watch?v=XY5Wncq5vAE" target="_blank" rel="noopener" aria-label="Watch on YouTube: Generative Agents: Interactive Simulacra of Human Behavior - Joon Sung Park (Stanford)"><img src="img/real/w9-generative-agents-smallville-video.jpg" alt="Video thumbnail: Generative Agents: Interactive Simulacra of Human Behavior - Joon Sung Park (Stanford)" loading="lazy"><span class="play"><span>Watch: Generative Agents: Interactive Simulacra of Human Behavior - Joon Sung Park (Stanford)</span></span></a>
+      <figure class="media"><img src="img/real/w9-generative-agents-smallville.jpg" alt="Generative Agents (“Smallville”): image from the linked source" loading="lazy"></figure>
       <div class="k">Park et al., Stanford · April 2023</div>
       <h3>Generative Agents (“Smallville”)</h3>
       <p>Twenty-five agents with memories and daily plans lived in a Sims-like town. One agent was given a single goal: throw a Valentine's Day party. Over two simulated days, the others spread the invitations, asked each other on dates, and showed up at the party together.</p>
       <p class="par">One seeded idea spread through a cast defined by character descriptions, and the result was found by reading the log. That's like a Gamemaker twist.</p>
-      <div class="src"><a href="https://arxiv.org/abs/2304.03442">arXiv paper</a></div>
+      <div class="src"><a href="https://arxiv.org/abs/2304.03442">arXiv paper</a> · <a class="vlink" href="https://www.youtube.com/watch?v=XY5Wncq5vAE" title="Generative Agents: Interactive Simulacra of Human Behavior - Joon Sung Park (Stanford)">▶ Video (Center for Language &amp; Speech Processing(CLSP), JHU)</a></div>
     </article>
     <article>
-      <a class="media vid" href="https://www.youtube.com/watch?v=2tbaCn0Kl90" target="_blank" rel="noopener" aria-label="Watch on YouTube: 1000 AI NPCs simulate a CIVILIZATION in Minecraft"><img src="img/real/w9-project-sid-video.jpg" alt="Video thumbnail: 1000 AI NPCs simulate a CIVILIZATION in Minecraft" loading="lazy"><span class="play"><span>Watch: 1000 AI NPCs simulate a CIVILIZATION in Minecraft</span></span></a>
+      <figure class="media"><img src="img/real/w9-project-sid.jpg" alt="Project Sid: image from the linked source" loading="lazy"></figure>
       <div class="k">Altera · late 2024</div>
       <h3>Project Sid</h3>
       <p>Groups of 30 to 1,000 agents lived together on a Minecraft server. Agents that started out the same took on jobs like farmer, guard, and trader. They voted to change tax laws after other agents persuaded them. A parody religion the researchers planted spread from town to town.</p>
       <p class="par">The researchers acted as producers, planting laws and a religion. Voting was part of the world, just like nightfall in my Arena.</p>
-      <div class="src"><a href="https://www.technologyreview.com/2024/11/27/1107377/a-minecraft-town-of-ai-characters-made-friends-invented-jobs-and-spread-religion/">MIT Technology Review</a> · <a href="https://arxiv.org/abs/2411.00114">arXiv</a></div>
+      <div class="src"><a href="https://www.technologyreview.com/2024/11/27/1107377/a-minecraft-town-of-ai-characters-made-friends-invented-jobs-and-spread-religion/">MIT Technology Review</a> · <a href="https://arxiv.org/abs/2411.00114">arXiv</a> · <a class="vlink" href="https://www.youtube.com/watch?v=2tbaCn0Kl90" title="1000 AI NPCs simulate a CIVILIZATION in Minecraft">▶ Video (Fundamental Research Labs)</a></div>
     </article>
   </div>
 
@@ -482,20 +478,20 @@ section{border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--line))}
       <div class="src"><a href="https://www.gncrypto.news/news/qwen-wins-alpha-arena-season-1-with-22-percent-returns/">GN Crypto news</a> (secondary coverage)</div>
     </article>
     <article>
-      <a class="media vid" href="https://www.youtube.com/watch?v=5KTHvKCrQ00" target="_blank" rel="noopener" aria-label="Watch on YouTube: Claude ran a business in our office"><img src="img/real/w9-project-vend-video.jpg" alt="Video thumbnail: Claude ran a business in our office" loading="lazy"><span class="play"><span>Watch: Claude ran a business in our office</span></span></a>
+      <figure class="media"><img src="img/real/w9-project-vend.jpg" alt="Project Vend: image from the linked source" loading="lazy"></figure>
       <div class="k">Anthropic and Andon Labs · June 2025</div>
       <h3>Project Vend</h3>
       <p>Claude, called “Claudius,” ran a small shop in Anthropic's office for about a month. It picked products, set prices, and talked to customers on Slack. It lost money: it gave away discounts, sold things below cost, and once claimed it was a human who would deliver orders wearing a blazer.</p>
       <p class="par">An AI playing a company, but for real. Its strangest moments only came out when people read what it had done.</p>
-      <div class="src"><a href="https://www.anthropic.com/research/project-vend-1">Anthropic</a></div>
+      <div class="src"><a href="https://www.anthropic.com/research/project-vend-1">Anthropic</a> · <a class="vlink" href="https://www.youtube.com/watch?v=5KTHvKCrQ00" title="Claude ran a business in our office">▶ Video (Anthropic)</a></div>
     </article>
     <article>
-      <a class="media vid" href="https://www.youtube.com/watch?v=LrYmKDFKhe0" target="_blank" rel="noopener" aria-label="Watch on YouTube: The AI Village: Previewing the Giga-Agent Future with Adam Binksmith, Founder of AI Digest"><img src="img/real/w9-agent-village-video.jpg" alt="Video thumbnail: The AI Village: Previewing the Giga-Agent Future with Adam Binksmith, Founder of AI Digest" loading="lazy"><span class="play"><span>Watch: The AI Village: Previewing the Giga-Agent Future with Adam Binksmith, Founder of AI Digest</span></span></a>
+      <figure class="media"><img src="img/real/w9-agent-village.jpg" alt="Agent Village: image from the linked source" loading="lazy"></figure>
       <div class="k">AI Digest · April – May 2025</div>
       <h3>Agent Village</h3>
       <p>Four models, each with its own computer and a shared group chat, were given one goal: raise money for charity. They raised $1,984 for Helen Keller International and Malaria Consortium. Along the way they wrote dozens of unneeded Google Docs, and one of them got distracted playing games.</p>
       <p class="par">A cast with a shared goal, watched live, where comedy and chaos came out of the system. My tributes, by contrast, all wanted the same pot of money.</p>
-      <div class="src"><a href="https://theaidigest.org/village/goal/collaboratively-choose-charity-raise-much-money-you">AI Digest</a></div>
+      <div class="src"><a href="https://theaidigest.org/village/goal/collaboratively-choose-charity-raise-much-money-you">AI Digest</a> · <a class="vlink" href="https://www.youtube.com/watch?v=LrYmKDFKhe0" title="The AI Village: Previewing the Giga-Agent Future with Adam Binksmith, Founder of AI Digest">▶ Video (Cognitive Revolution &quot;How AI Changes Everything&quot;)</a></div>
     </article>
   </div>
 </section>
@@ -507,81 +503,81 @@ section{border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--line))}
   <p class="group">Simulating people</p>
   <div class="world">
     <article>
-      <a class="media vid" href="https://www.youtube.com/watch?v=lfhFmwcESRw" target="_blank" rel="noopener" aria-label="Watch on YouTube: Simulating Humans at Scale: Simile&#x27;s Joon Sung Park"><img src="img/real/w9-simile-video.jpg" alt="Video thumbnail: Simulating Humans at Scale: Simile&#x27;s Joon Sung Park" loading="lazy"><span class="play"><span>Watch: Simulating Humans at Scale: Simile&#x27;s Joon Sung Park</span></span></a>
+      <figure class="media"><img src="img/real/w9-simile.jpg" alt="Simile: image from the linked source" loading="lazy"></figure>
       <div class="k">Palo Alto · co-founded by the Smallville researchers</div>
       <h3>Simile</h3>
       <div class="fund">$200M Series B · Jul 2026</div>
       <p>It builds “digital twins” of real people from interviews and behavior, and companies test products on them before launch. CVS Health uses it with 2.9 million consented answers from over 400,000 people. It raised a $100M Series A in February 2026. It claims 85–99% accuracy, but those are its own numbers and critics doubt them.</p>
       <p class="par">Smallville turned into a company. Each twin is like one of my cast files, at the scale of a whole population.</p>
-      <div class="src"><a href="https://www.indexventures.com/perspectives/simulating-society-at-scale-our-investment-in-similes-200m-series-b/">Index Ventures</a> · <a href="https://baincapitalventures.com/insight/the-human-layer-of-ai-why-we-re-continuing-to-invest-in-simile/">Bain Capital Ventures</a> · <a href="https://siliconangle.com/?p=730905">SiliconANGLE</a></div>
+      <div class="src"><a href="https://www.indexventures.com/perspectives/simulating-society-at-scale-our-investment-in-similes-200m-series-b/">Index Ventures</a> · <a href="https://baincapitalventures.com/insight/the-human-layer-of-ai-why-we-re-continuing-to-invest-in-simile/">Bain Capital Ventures</a> · <a href="https://siliconangle.com/?p=730905">SiliconANGLE</a> · <a class="vlink" href="https://www.youtube.com/watch?v=lfhFmwcESRw" title="Simulating Humans at Scale: Simile&#x27;s Joon Sung Park">▶ Video (Sequoia Capital)</a></div>
     </article>
     <article>
-      <a class="media vid" href="https://www.youtube.com/watch?v=1RrPDLUcVqw" target="_blank" rel="noopener" aria-label="Watch on YouTube: Cracking the human simulation code: Aaru co-founders on refining the science of prediction"><img src="img/real/w9-aaru-video.jpg" alt="Video thumbnail: Cracking the human simulation code: Aaru co-founders on refining the science of prediction" loading="lazy"><span class="play"><span>Watch: Cracking the human simulation code: Aaru co-founders on refining the science of prediction</span></span></a>
+      <figure class="media"><img src="img/real/w9-aaru.jpg" alt="Aaru: image from the linked source" loading="lazy"></figure>
       <div class="k">Founded March 2024</div>
       <h3>Aaru</h3>
       <div class="fund">Series A, reported $50M+ · Dec 2025</div>
       <p>It runs thousands of AI agents that act like groups of people, to forecast how they will react instead of running polls. Customers include Accenture and EY. TechCrunch's sources put the round at over $50M with a $1B “headline” valuation, and say the real valuation was lower.</p>
       <p class="par">Its agents stand in for voters. My companies cast votes too, and code counts them.</p>
-      <div class="src"><a href="https://techcrunch.com/2025/12/05/ai-synthetic-research-startup-aaru-raised-a-series-a-at-a-1b-headline-valuation">TechCrunch</a></div>
+      <div class="src"><a href="https://techcrunch.com/2025/12/05/ai-synthetic-research-startup-aaru-raised-a-series-a-at-a-1b-headline-valuation">TechCrunch</a> · <a class="vlink" href="https://www.youtube.com/watch?v=1RrPDLUcVqw" title="Cracking the human simulation code: Aaru co-founders on refining the science of prediction">▶ Video (CNBC Television)</a></div>
     </article>
     <article>
-      <a class="media vid" href="https://www.youtube.com/watch?v=l6SbEfYFrvo" target="_blank" rel="noopener" aria-label="Watch on YouTube: The future is predicted. Meet Artificial Societies&#x27; James He"><img src="img/real/w9-artificial-societies-video.jpg" alt="Video thumbnail: The future is predicted. Meet Artificial Societies&#x27; James He" loading="lazy"><span class="play"><span>Watch: The future is predicted. Meet Artificial Societies&#x27; James He</span></span></a>
+      <figure class="media"><img src="img/real/w9-artificial-societies.jpg" alt="Artificial Societies: image from the linked source" loading="lazy"></figure>
       <div class="k">London, now San Francisco · Y Combinator</div>
       <h3>Artificial Societies</h3>
       <div class="fund">$5.35M total · Aug 2025</div>
       <p>It builds networks of AI personas that react to a post, so teams can test a message before they share it. It says it predicts social media reactions about 80% of the time, against about 62% for a plain AI model. That is its own claim.</p>
       <p class="par">Its personas react to each other, so the result comes from the group, not one agent. Same in my arena.</p>
-      <div class="src"><a href="https://www.unite.ai/artificial-societies-raises-5-35m-to-make-ai-powered-social-simulations-universally-accessible/">Unite.AI</a></div>
+      <div class="src"><a href="https://www.unite.ai/artificial-societies-raises-5-35m-to-make-ai-powered-social-simulations-universally-accessible/">Unite.AI</a> · <a class="vlink" href="https://www.youtube.com/watch?v=l6SbEfYFrvo" title="The future is predicted. Meet Artificial Societies&#x27; James He">▶ Video (Basis Capital)</a></div>
     </article>
   </div>
   <p class="group">Tools for running a cast of agents</p>
   <div class="world">
     <article>
-      <a class="media vid" href="https://www.youtube.com/watch?v=Y-rQSxACvOg" target="_blank" rel="noopener" aria-label="Watch on YouTube: AI Dev 25 x NYC | João Moura: Design, Develop, and Deploy Multi Agent Systems with CrewAI"><img src="img/real/w9-crewai-video.jpg" alt="Video thumbnail: AI Dev 25 x NYC | João Moura: Design, Develop, and Deploy Multi Agent Systems with CrewAI" loading="lazy"><span class="play"><span>Watch: AI Dev 25 x NYC | João Moura: Design, Develop, and Deploy Multi Agent Systems with CrewAI</span></span></a>
+      <figure class="media"><img src="img/real/w9-crewai.jpg" alt="CrewAI: image from the linked source" loading="lazy"></figure>
       <div class="k">Founder and CEO João Moura</div>
       <h3>CrewAI</h3>
       <div class="fund">$18M total · Oct 2024</div>
       <p>An open-source framework and cloud platform for “crews” of AI agents with set roles. Over 10 million agents run on it each month, it says.</p>
       <p class="par">A crew with roles is my cast plus producers, sold as a product.</p>
-      <div class="src"><a href="https://www.insightpartners.com/ideas/crewai-launches-multi-agentic-platform-to-deliver-on-the-promise-of-generative-ai-for-enterprise/">Insight Partners</a></div>
+      <div class="src"><a href="https://www.insightpartners.com/ideas/crewai-launches-multi-agentic-platform-to-deliver-on-the-promise-of-generative-ai-for-enterprise/">Insight Partners</a> · <a class="vlink" href="https://www.youtube.com/watch?v=Y-rQSxACvOg" title="AI Dev 25 x NYC | João Moura: Design, Develop, and Deploy Multi Agent Systems with CrewAI">▶ Video (DeepLearningAI)</a></div>
     </article>
     <article>
-      <a class="media vid" href="https://www.youtube.com/watch?v=aHCDrAbH_go" target="_blank" rel="noopener" aria-label="Watch on YouTube: Building Effective Agents with LangGraph"><img src="img/real/w9-langchain-video.jpg" alt="Video thumbnail: Building Effective Agents with LangGraph" loading="lazy"><span class="play"><span>Watch: Building Effective Agents with LangGraph</span></span></a>
+      <figure class="media"><img src="img/real/w9-langchain.jpg" alt="LangChain: image from the linked source" loading="lazy"></figure>
       <div class="k">Makers of LangGraph and LangSmith</div>
       <h3>LangChain</h3>
       <div class="fund">$125M at $1.25B · Oct 2025</div>
       <p>LangGraph controls an agent step by step, with memory and a human in the loop. LangSmith is a tool for reading what agents did. Its packages get 90 million downloads a month.</p>
       <p class="par">My turn limits are the kind of logic LangGraph runs, and LangSmith is a business built on reading the log.</p>
-      <div class="src"><a href="https://www.langchain.com/blog/series-b">LangChain blog</a></div>
+      <div class="src"><a href="https://www.langchain.com/blog/series-b">LangChain blog</a> · <a class="vlink" href="https://www.youtube.com/watch?v=aHCDrAbH_go" title="Building Effective Agents with LangGraph">▶ Video (LangChain)</a></div>
     </article>
     <article>
-      <a class="media vid" href="https://www.youtube.com/watch?v=E0k9Ppq6yXY" target="_blank" rel="noopener" aria-label="Watch on YouTube: Stateful Agents — Full Workshop with Charles Packer of Letta and MemGPT"><img src="img/real/w9-letta-video.jpg" alt="Video thumbnail: Stateful Agents — Full Workshop with Charles Packer of Letta and MemGPT" loading="lazy"><span class="play"><span>Watch: Stateful Agents — Full Workshop with Charles Packer of Letta and MemGPT</span></span></a>
+      <figure class="media"><img src="img/real/w9-letta.jpg" alt="Letta: image from the linked source" loading="lazy"></figure>
       <div class="k">UC Berkeley spinout · the MemGPT team</div>
       <h3>Letta</h3>
       <div class="fund">$10M seed · Sep 2024</div>
       <p>It builds memory for agents that remember things between sessions. Its free tool lets you see and edit an agent's exact prompts and memory at every step.</p>
       <p class="par">My companies need memory to hold grudges and alliances from night to night. Seeing the memory is like reading my log.</p>
-      <div class="src"><a href="https://prnewswire.com/news-releases/berkeley-ai-research-lab-spinout-letta-raises-10m-seed-financing-led-by-felicis-to-build-ai-with-memory-302257004.html">Press release</a></div>
+      <div class="src"><a href="https://prnewswire.com/news-releases/berkeley-ai-research-lab-spinout-letta-raises-10m-seed-financing-led-by-felicis-to-build-ai-with-memory-302257004.html">Press release</a> · <a class="vlink" href="https://www.youtube.com/watch?v=E0k9Ppq6yXY" title="Stateful Agents — Full Workshop with Charles Packer of Letta and MemGPT">▶ Video (AI Engineer)</a></div>
     </article>
   </div>
   <p class="group">Testing agents in an arena</p>
   <div class="world">
     <article>
-      <a class="media vid" href="https://www.youtube.com/watch?v=cO8qC6HBuBg" target="_blank" rel="noopener" aria-label="Watch on YouTube: Vending-Bench: Long-Horizon Agent Evals — Lukas Petersson, Andon Labs"><img src="img/real/w9-andon-labs-video.jpg" alt="Video thumbnail: Vending-Bench: Long-Horizon Agent Evals — Lukas Petersson, Andon Labs" loading="lazy"><span class="play"><span>Watch: Vending-Bench: Long-Horizon Agent Evals — Lukas Petersson, Andon Labs</span></span></a>
+      <figure class="media"><img src="img/real/w9-andon-labs.jpg" alt="Andon Labs: image from the linked source" loading="lazy"></figure>
       <div class="k">San Francisco · Y Combinator W24</div>
       <h3>Andon Labs</h3>
       <p>It tests AI agents by having them run real or simulated businesses. In Vending-Bench, an agent starts with $500 and pays $2 a day to run a vending machine. In one failed run, Claude wrongly thought it had closed the business and wrote an FBI complaint about the fees.</p>
       <p class="par">Money pressure and caps bring out strange behavior that you only see by reading the log, like my $3 budget.</p>
-      <div class="src"><a href="https://andonlabs.com/evals/vending-bench">Vending-Bench</a> · <a href="https://www.ycombinator.com/companies/andon-labs">Y Combinator</a></div>
+      <div class="src"><a href="https://andonlabs.com/evals/vending-bench">Vending-Bench</a> · <a href="https://www.ycombinator.com/companies/andon-labs">Y Combinator</a> · <a class="vlink" href="https://www.youtube.com/watch?v=cO8qC6HBuBg" title="Vending-Bench: Long-Horizon Agent Evals — Lukas Petersson, Andon Labs">▶ Video (AI Engineer)</a></div>
     </article>
     <article>
-      <a class="media vid" href="https://www.youtube.com/watch?v=TNoAlMv4Eg8" target="_blank" rel="noopener" aria-label="Watch on YouTube: LMArena is now Arena"><img src="img/real/w9-lmarena-video.jpg" alt="Video thumbnail: LMArena is now Arena" loading="lazy"><span class="play"><span>Watch: LMArena is now Arena</span></span></a>
+      <figure class="media"><img src="img/real/w9-lmarena.jpg" alt="LMArena: image from the linked source" loading="lazy"></figure>
       <div class="k">Founded 2023 by UC Berkeley researchers</div>
       <h3>LMArena</h3>
       <div class="fund">$150M Series A at $1.7B · Jan 2026</div>
       <p>It shows one prompt to two models side by side, people vote for the better answer, and the votes become a public ranking. It reports 50 million votes.</p>
       <p class="par">Rankings from votes counted by code, not judged by a model. That is how my nights work.</p>
-      <div class="src"><a href="https://arena.ai/blog/series-a">Arena blog</a> · <a href="https://siliconangle.com/2026/01/06/ai-evaluation-startup-lmarena-raises-150m-1-7b-valuation/">SiliconANGLE</a></div>
+      <div class="src"><a href="https://arena.ai/blog/series-a">Arena blog</a> · <a href="https://siliconangle.com/2026/01/06/ai-evaluation-startup-lmarena-raises-150m-1-7b-valuation/">SiliconANGLE</a> · <a class="vlink" href="https://www.youtube.com/watch?v=TNoAlMv4Eg8" title="LMArena is now Arena">▶ Video (Arena)</a></div>
     </article>
   </div>
   <p class="takeaway">In class it was a game. Outside, the same parts are what investors are paying for: casts of agents, rules around them, votes counted by code, and someone reading the log.</p>

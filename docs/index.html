@@ -30,8 +30,9 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--sans)}
 a{color:var(--ember);text-underline-offset:3px}
 code{font:400 .88em var(--mono);background:var(--paper-2);padding:1px 5px;border-radius:4px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-@media (min-width:720px){.wrap{padding:0 32px}}
+/* .wrap only sets side padding so section/header/footer keep their top and bottom spacing */
+.wrap{max-width:1040px;margin:0 auto;padding-left:16px;padding-right:16px}
+@media (min-width:720px){.wrap{padding-left:32px;padding-right:32px}}
 .eyebrow{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0;letter-spacing:-.01em}
 h2{font-size:clamp(34px,5vw,48px);margin:10px 0 18px}
@@ -50,6 +51,33 @@ header h1 em{color:var(--ember)}
 .btn:hover{transform:translateY(-1px)}
 .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){.btn{transition:transform .15s}}
+
+/* class connection */
+.map{display:grid;gap:14px;grid-template-columns:1fr;margin-top:28px}
+@media (min-width:860px){.map{grid-template-columns:repeat(3,1fr)}}
+.map article{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:8px}
+.map .k{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--gold)}
+.map h3{font-size:26px}
+.map p{color:var(--muted);font-size:15.5px;margin:0}
+.map .took{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);color:var(--ink);font-size:15px}
+.map .took b{font:500 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--ember);display:block;margin-bottom:6px}
+.ideas{display:grid;gap:0;grid-template-columns:1fr;margin-top:36px;border-top:1px solid var(--line)}
+.ideas div{display:grid;gap:4px 28px;grid-template-columns:1fr;padding:18px 0;border-bottom:1px solid var(--line)}
+@media (min-width:760px){.ideas div{grid-template-columns:260px 1fr}}
+.ideas dt{font:400 22px/1.2 var(--serif)}
+.ideas dt small{display:block;font:400 12px/1.6 var(--mono);color:var(--muted);margin-top:4px}
+.ideas dd{margin:0;color:var(--muted);max-width:640px}
+
+/* real world */
+.world{display:grid;gap:14px;grid-template-columns:1fr;margin-top:28px}
+@media (min-width:760px){.world{grid-template-columns:1fr 1fr}}
+.world article{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:8px}
+.world .k{font:500 12px/1.4 var(--mono);color:var(--muted)}
+.world h3{font-size:26px}
+.world p{margin:0;color:var(--muted);font-size:15.5px}
+.world .par{color:var(--ink);border-left:3px solid var(--ember);padding-left:12px;margin-top:4px}
+.world .src{font:400 12.5px/1.6 var(--mono);margin-top:auto;padding-top:8px}
+.group{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--ember);margin:34px 0 0}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:34px}
@@ -136,6 +164,8 @@ footer a{color:inherit}
   <p class="lede">Week 9 was about agent systems: you set up the conditions for several AI agents to interact, run them, and see what happens. I made a system where seven AI companies are tributes in an arena, fighting for one round of investor money. Each night they vote in private on which rival is the worst bet. This page covers how I built it in class and what happened when it ran.</p>
   <div class="btns">
     <a class="btn solid" href="#run">What happened</a>
+    <a class="btn" href="#class">How it connects to class</a>
+    <a class="btn" href="#world">Real-world examples</a>
     <a class="btn" href="https://github.com/ilandrade/tdm155ai-week-9-isabella/blob/main/my-work/run-20261104/transcript.md">Full transcript</a>
     <a class="btn" href="https://github.com/ilandrade/tdm155ai-week-9-isabella/tree/main/systems/startup-hunger-games">The system's files</a>
   </div>
@@ -148,6 +178,43 @@ footer a{color:inherit}
     <div><b>$0.81</b><span>spent, under a $3.00 ceiling</span></div>
   </div>
 </header>
+
+<section class="wrap" id="class">
+  <div class="eyebrow">Week 9 in class · November 4</div>
+  <h2>From making a piece to designing a system</h2>
+  <p class="lede">Week 9 started Unit 3, “beyond the single piece.” Until then we had each made one thing in a form we chose. This class asked us to design the conditions for something to happen instead: the characters, the instructions, the rules, and the limits. Then we let AI agents run inside those conditions and read the log to see what they did. The class compared this to directing, producing, and choreography.</p>
+  <p class="lede">The class app had three starter systems, each a step more complex than the last, and a fourth step, Make your own. My system takes one idea from each starter.</p>
+
+  <div class="map">
+    <article>
+      <div class="k">Starter 1 · a loop</div>
+      <h3>Guess my favorite color</h3>
+      <p>One agent guesses, a judge says yes or no, and it repeats. It stops when the guess is right or after ten tries. The class questions were: what repeats, and who decides when it's done?</p>
+      <div class="took"><b>What I took</b>Stop conditions and caps. My system has a six-round limit, a $3.00 cost ceiling, and a Stop button. Changing one condition here (purple to turquoise) took it from a win on guess 4 to hitting the limit.</div>
+    </article>
+    <article>
+      <div class="k">Starter 2 · a cast</div>
+      <h3>The Rushmore four</h3>
+      <p>The four carved heads on Mount Rushmore talk to each other. There's a separate file for each character, one shared scenario, and a fixed number of speeches. Each one has to respond to what the others said.</p>
+      <div class="took"><b>What I took</b>One file per character plus a shared scenario. Each company has its own file with its own numbers, wants, and rivals, and all of them read the same public dossier.</div>
+    </article>
+    <article>
+      <div class="k">Starter 3 · producers and secrets</div>
+      <h3>The Divine Villa</h3>
+      <p>Eight Greek gods in a reality-show villa with modern producers, three secret traitors, public talk, and private confessionals. The votes follow the game's state, not whatever a model claims happened.</p>
+      <div class="took"><b>What I took</b>Producers above the cast, private channels, and a vote that the code counts. My Gamemaker and Arena Host play the producers, and every night's vote is private and counted by the app.</div>
+    </article>
+  </div>
+
+  <dl class="ideas">
+    <div><dt>Casting is the system prompt<small>class research note on reality TV and game masters</small></dt><dd>Reality producers cast for conflict before anything happens. I did the same thing on purpose. I picked two giants, four coding tools fighting over the same market, and one specialist outside the fight, then wrote each company's rivals into its file.</dd></div>
+    <div><dt>The format is a file, the twist is an event<small>same note</small></dt><dd>The rules live in <code>system.md</code>: six rounds, nightly votes, and ties keep everyone in. The twists come from the Head Gamemaker as events in the run, like a GPU drought, a demand for dated figures, and a leaked acquisition memo. Each twist changed what the tributes argued about next.</dd></div>
+    <div><dt>The moderator holds what the characters don't<small>same note</small></dt><dd>No tribute sees another's private vote. The app collects the votes, counts them, and announces who's out, so a model can't make up a result. This is how a Mafia or Werewolf moderator works.</dd></div>
+    <div><dt>Agents produce themselves<small>same note</small></dt><dd>The class reading warned that models know they're in a story and perform for it. Confessionals were turned on in my run, but none of the 27 speeches used one. The tributes said everything on camera, even their attacks.</dd></div>
+    <div><dt>Emergence<small>class glossary</small></dt><dd>This is behavior of the whole system that no single part was told to produce. Nobody told OpenAI and Claude to cancel each other out, or the small tributes to team up against the biggest numbers. That came from the rules, the cast, and the votes together.</dd></div>
+    <div><dt>Loops, harnesses and caps<small>class glossary</small></dt><dd>The class definition of an agent asks which parts the model decides and which parts you wired. The models wrote every line and chose every vote. I wired the turn order, the vote count, the cost ceiling, and the decision to stop. The whole run took 62 model calls and cost $0.81.</dd></div>
+  </dl>
+</section>
 
 <section class="wrap" id="cast">
   <div class="eyebrow">The tributes</div>
@@ -283,6 +350,80 @@ footer a{color:inherit}
       <p>Dates turned into a weapon. Bolt went out first because its figures were from early 2025, the oldest in the dossier. After that, the Gamemaker made everyone put a date on their numbers, and most private votes after that pointed at a rival's dated, forecast or missing figure. OpenAI's on-camera correction of its run rate followed it until night 4.</p>
       <p class="quote">The cast kept to the dossier. When a number was missing, like Blitzy's revenue, they used the gap against it.</p>
     </div>
+  </div>
+</section>
+
+<section class="wrap" id="world">
+  <div class="eyebrow">Outside the classroom</div>
+  <h2>Real-world versions of what we did</h2>
+  <p class="lede">What we did in class (a cast of agents, producers adding twists, private votes counted by code, and then reading the log) is also how researchers and companies study AI. Here are eight real examples, grouped by what they have in common with my system.</p>
+
+  <p class="group">Games of alliances, votes and betrayal</p>
+  <div class="world">
+    <article>
+      <div class="k">Stanford Digital Economy Lab · May 2026</div>
+      <h3>Agent Island</h3>
+      <p>A Survivor-style benchmark. Seven models, under fake names, talk in private, argue in public, and vote each other out over five rounds, and the players who are out help choose the winner. Across 999 games and 49 models, GPT-5.5 ranked first. In final votes, models were 8.3 points more likely to back a finalist made by their own company.</p>
+      <p class="par">The closest match to my game: private votes, nightly eliminations, and scoring done by code. They also found company loyalty in the logs, which is what my tributes were literally playing.</p>
+      <div class="src"><a href="https://arxiv.org/abs/2605.04312">arXiv paper</a> · <a href="https://decrypt.co/367213/ai-models-scheme-betray-vote-out-survivor-style-game">Decrypt</a></div>
+    </article>
+    <article>
+      <div class="k">Alex Duffy at Every · June 2025</div>
+      <h3>AI Diplomacy</h3>
+      <p>Eighteen models played a modified version of the board game Diplomacy, seven per game, over 15 runs. OpenAI's o3 won most often, by deceiving the others. Its private diary said it had “deliberately misled” Gemini, and it brought Claude 4 Opus into a coalition and then eliminated it. Claude kept choosing peace over winning.</p>
+      <p class="par">The private diaries work like my confessionals and private votes. The betrayals only showed up when you read the logs.</p>
+      <div class="src"><a href="https://every.to/p/diplomacy">Every</a></div>
+    </article>
+    <article>
+      <div class="k">Meta AI · November 2022, in Science</div>
+      <h3>CICERO</h3>
+      <p>An AI that played Diplomacy online against people and negotiated with them in plain language. Over 40 games it scored more than double the average human player and placed in the top 10% of people who played more than one game. Players often preferred working with it.</p>
+      <p class="par">An early proof that an AI can win a game built on alliances and persuasion, which is the game my tributes play.</p>
+      <div class="src"><a href="https://ai.meta.com/research/cicero/">Meta AI</a></div>
+    </article>
+  </div>
+
+  <p class="group">Simulated societies</p>
+  <div class="world">
+    <article>
+      <div class="k">Park et al., Stanford · April 2023</div>
+      <h3>Generative Agents (“Smallville”)</h3>
+      <p>Twenty-five agents with memories and daily plans lived in a Sims-like town. One agent was given a single goal: throw a Valentine's Day party. Over two simulated days, the others spread the invitations, asked each other on dates, and showed up at the party together.</p>
+      <p class="par">One seeded idea spread through a cast defined by character descriptions, and the result was found by reading the log. That's like a Gamemaker twist.</p>
+      <div class="src"><a href="https://arxiv.org/abs/2304.03442">arXiv paper</a></div>
+    </article>
+    <article>
+      <div class="k">Altera · late 2024</div>
+      <h3>Project Sid</h3>
+      <p>Groups of 30 to 1,000 agents lived together on a Minecraft server. Agents that started out the same took on jobs like farmer, guard, and trader. They voted to change tax laws after other agents persuaded them. A parody religion the researchers planted spread from town to town.</p>
+      <p class="par">The researchers acted as producers, planting laws and a religion. Voting was part of the world, just like nightfall in my Arena.</p>
+      <div class="src"><a href="https://www.technologyreview.com/2024/11/27/1107377/a-minecraft-town-of-ai-characters-made-friends-invented-jobs-and-spread-religion/">MIT Technology Review</a> · <a href="https://arxiv.org/abs/2411.00114">arXiv</a></div>
+    </article>
+  </div>
+
+  <p class="group">Agents with real money on the line</p>
+  <div class="world">
+    <article>
+      <div class="k">Nof1 · Oct 18 – Nov 3, 2025</div>
+      <h3>Alpha Arena</h3>
+      <p>Six models (including GPT-5, Gemini 2.5 Pro, Claude Sonnet 4.5, Grok 4, DeepSeek and Qwen) each got $10,000 of real money to trade crypto with no human help. According to news coverage, Qwen 3 Max won with about a 22% return, and GPT-5 finished last.</p>
+      <p class="par">AI models literally competing for capital. That's my premise, but with real money instead of a dossier.</p>
+      <div class="src"><a href="https://www.gncrypto.news/news/qwen-wins-alpha-arena-season-1-with-22-percent-returns/">GN Crypto news</a> (secondary coverage)</div>
+    </article>
+    <article>
+      <div class="k">Anthropic and Andon Labs · June 2025</div>
+      <h3>Project Vend</h3>
+      <p>Claude, called “Claudius,” ran a small shop in Anthropic's office for about a month. It picked products, set prices, and talked to customers on Slack. It lost money: it gave away discounts, sold things below cost, and once claimed it was a human who would deliver orders wearing a blazer.</p>
+      <p class="par">An AI playing a company, but for real. Its strangest moments only came out when people read what it had done.</p>
+      <div class="src"><a href="https://www.anthropic.com/research/project-vend-1">Anthropic</a></div>
+    </article>
+    <article>
+      <div class="k">AI Digest · April – May 2025</div>
+      <h3>Agent Village</h3>
+      <p>Four models, each with its own computer and a shared group chat, were given one goal: raise money for charity. They raised $1,984 for Helen Keller International and Malaria Consortium. Along the way they wrote dozens of unneeded Google Docs, and one of them got distracted playing games.</p>
+      <p class="par">A cast with a shared goal, watched live, where comedy and chaos came out of the system. My tributes, by contrast, all wanted the same pot of money.</p>
+      <div class="src"><a href="https://theaidigest.org/village/goal/collaboratively-choose-charity-raise-much-money-you">AI Digest</a></div>
+    </article>
   </div>
 </section>
 

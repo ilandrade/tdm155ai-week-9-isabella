@@ -206,6 +206,16 @@ section{border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--line))}
 .world article,.trib,.box{border-radius:4px;border-color:color-mix(in srgb,var(--gold) 32%,var(--line));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 8%,transparent),0 10px 30px -22px #000}
 .fund{border-radius:2px}
 .takeaway{font-family:var(--serif);font-size:20px;line-height:1.4;border-radius:4px}
+/* card media */
+.world article{overflow:hidden}
+.media{display:block;position:relative;margin:-20px -20px 6px;aspect-ratio:16/9;overflow:hidden;background:var(--paper-2);border-bottom:1px solid var(--line)}
+.media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.world article:hover .media img{transform:scale(1.04)}
+.media .play{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 24px);padding:7px 12px 7px 8px;border-radius:999px;background:rgba(0,0,0,.74);color:#fff;font:600 12.5px/1.2 var(--sans);text-decoration:none}
+.media .play::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:#ff3b30 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3.5 2.5v5l4-2.5z' fill='white'/%3E%3C/svg%3E") center/12px no-repeat}
+.media .play span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.media .cred{position:absolute;right:8px;top:8px;font:500 10.5px/1 var(--mono);padding:4px 6px;border-radius:4px;background:rgba(0,0,0,.6);color:#fff}
+@media (prefers-reduced-motion:reduce){.media img{transition:none}}
 </style>
 </head>
 <body>
@@ -416,6 +426,7 @@ section{border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--line))}
   <p class="group">Games of alliances, votes and betrayal</p>
   <div class="world">
     <article>
+      <figure class="media"><img src="img/real/w9-agent-island.jpg" alt="Agent Island: image from the linked source" loading="lazy"></figure>
       <div class="k">Stanford Digital Economy Lab · May 2026</div>
       <h3>Agent Island</h3>
       <p>A Survivor-style benchmark. Seven models, under fake names, talk in private, argue in public, and vote each other out over five rounds, and the players who are out help choose the winner. Across 999 games and 49 models, GPT-5.5 ranked first. In final votes, models were 8.3 points more likely to back a finalist made by their own company.</p>
@@ -423,6 +434,7 @@ section{border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--line))}
       <div class="src"><a href="https://arxiv.org/abs/2605.04312">arXiv paper</a> · <a href="https://decrypt.co/367213/ai-models-scheme-betray-vote-out-survivor-style-game">Decrypt</a></div>
     </article>
     <article>
+      <a class="media vid" href="https://www.youtube.com/watch?v=E3ae_I_T-D4" target="_blank" rel="noopener" aria-label="Watch on YouTube: ⚡️Launching AI Diplomacy: the hardest LLM Game Benchmark yet - Alex Duffy"><img src="img/real/w9-ai-diplomacy-video.jpg" alt="Video thumbnail: ⚡️Launching AI Diplomacy: the hardest LLM Game Benchmark yet - Alex Duffy" loading="lazy"><span class="play"><span>Watch: ⚡️Launching AI Diplomacy: the hardest LLM Game Benchmark yet - Alex Duffy</span></span></a>
       <div class="k">Alex Duffy at Every · June 2025</div>
       <h3>AI Diplomacy</h3>
       <p>Eighteen models played a modified version of the board game Diplomacy, seven per game, over 15 runs. OpenAI's o3 won most often, by deceiving the others. Its private diary said it had “deliberately misled” Gemini, and it brought Claude 4 Opus into a coalition and then eliminated it. Claude kept choosing peace over winning.</p>
@@ -430,6 +442,7 @@ section{border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--line))}
       <div class="src"><a href="https://every.to/p/diplomacy">Every</a></div>
     </article>
     <article>
+      <a class="media vid" href="https://www.youtube.com/watch?v=lNtBiZaLA0k" target="_blank" rel="noopener" aria-label="Watch on YouTube: CICERO: The first AI to play Diplomacy at a human level | AI at Meta"><img src="img/real/w9-cicero-video.jpg" alt="Video thumbnail: CICERO: The first AI to play Diplomacy at a human level | AI at Meta" loading="lazy"><span class="play"><span>Watch: CICERO: The first AI to play Diplomacy at a human level | AI at Meta</span></span></a>
       <div class="k">Meta AI · November 2022, in Science</div>
       <h3>CICERO</h3>
       <p>An AI that played Diplomacy online against people and negotiated with them in plain language. Over 40 games it scored more than double the average human player and placed in the top 10% of people who played more than one game. Players often preferred working with it.</p>
@@ -441,6 +454,7 @@ section{border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--line))}
   <p class="group">Simulated societies</p>
   <div class="world">
     <article>
+      <a class="media vid" href="https://www.youtube.com/watch?v=XY5Wncq5vAE" target="_blank" rel="noopener" aria-label="Watch on YouTube: Generative Agents: Interactive Simulacra of Human Behavior - Joon Sung Park (Stanford)"><img src="img/real/w9-generative-agents-smallville-video.jpg" alt="Video thumbnail: Generative Agents: Interactive Simulacra of Human Behavior - Joon Sung Park (Stanford)" loading="lazy"><span class="play"><span>Watch: Generative Agents: Interactive Simulacra of Human Behavior - Joon Sung Park (Stanford)</span></span></a>
       <div class="k">Park et al., Stanford · April 2023</div>
       <h3>Generative Agents (“Smallville”)</h3>
       <p>Twenty-five agents with memories and daily plans lived in a Sims-like town. One agent was given a single goal: throw a Valentine's Day party. Over two simulated days, the others spread the invitations, asked each other on dates, and showed up at the party together.</p>
@@ -448,6 +462,7 @@ section{border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--line))}
       <div class="src"><a href="https://arxiv.org/abs/2304.03442">arXiv paper</a></div>
     </article>
     <article>
+      <a class="media vid" href="https://www.youtube.com/watch?v=2tbaCn0Kl90" target="_blank" rel="noopener" aria-label="Watch on YouTube: 1000 AI NPCs simulate a CIVILIZATION in Minecraft"><img src="img/real/w9-project-sid-video.jpg" alt="Video thumbnail: 1000 AI NPCs simulate a CIVILIZATION in Minecraft" loading="lazy"><span class="play"><span>Watch: 1000 AI NPCs simulate a CIVILIZATION in Minecraft</span></span></a>
       <div class="k">Altera · late 2024</div>
       <h3>Project Sid</h3>
       <p>Groups of 30 to 1,000 agents lived together on a Minecraft server. Agents that started out the same took on jobs like farmer, guard, and trader. They voted to change tax laws after other agents persuaded them. A parody religion the researchers planted spread from town to town.</p>
@@ -459,6 +474,7 @@ section{border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--line))}
   <p class="group">Agents with real money on the line</p>
   <div class="world">
     <article>
+      <figure class="media"><img src="img/real/w9-alpha-arena.jpg" alt="Alpha Arena: image from the linked source" loading="lazy"></figure>
       <div class="k">Nof1 · Oct 18 – Nov 3, 2025</div>
       <h3>Alpha Arena</h3>
       <p>Six models (including GPT-5, Gemini 2.5 Pro, Claude Sonnet 4.5, Grok 4, DeepSeek and Qwen) each got $10,000 of real money to trade crypto with no human help. According to news coverage, Qwen 3 Max won with about a 22% return, and GPT-5 finished last.</p>
@@ -466,6 +482,7 @@ section{border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--line))}
       <div class="src"><a href="https://www.gncrypto.news/news/qwen-wins-alpha-arena-season-1-with-22-percent-returns/">GN Crypto news</a> (secondary coverage)</div>
     </article>
     <article>
+      <a class="media vid" href="https://www.youtube.com/watch?v=5KTHvKCrQ00" target="_blank" rel="noopener" aria-label="Watch on YouTube: Claude ran a business in our office"><img src="img/real/w9-project-vend-video.jpg" alt="Video thumbnail: Claude ran a business in our office" loading="lazy"><span class="play"><span>Watch: Claude ran a business in our office</span></span></a>
       <div class="k">Anthropic and Andon Labs · June 2025</div>
       <h3>Project Vend</h3>
       <p>Claude, called “Claudius,” ran a small shop in Anthropic's office for about a month. It picked products, set prices, and talked to customers on Slack. It lost money: it gave away discounts, sold things below cost, and once claimed it was a human who would deliver orders wearing a blazer.</p>
@@ -473,6 +490,7 @@ section{border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--line))}
       <div class="src"><a href="https://www.anthropic.com/research/project-vend-1">Anthropic</a></div>
     </article>
     <article>
+      <a class="media vid" href="https://www.youtube.com/watch?v=LrYmKDFKhe0" target="_blank" rel="noopener" aria-label="Watch on YouTube: The AI Village: Previewing the Giga-Agent Future with Adam Binksmith, Founder of AI Digest"><img src="img/real/w9-agent-village-video.jpg" alt="Video thumbnail: The AI Village: Previewing the Giga-Agent Future with Adam Binksmith, Founder of AI Digest" loading="lazy"><span class="play"><span>Watch: The AI Village: Previewing the Giga-Agent Future with Adam Binksmith, Founder of AI Digest</span></span></a>
       <div class="k">AI Digest · April – May 2025</div>
       <h3>Agent Village</h3>
       <p>Four models, each with its own computer and a shared group chat, were given one goal: raise money for charity. They raised $1,984 for Helen Keller International and Malaria Consortium. Along the way they wrote dozens of unneeded Google Docs, and one of them got distracted playing games.</p>
@@ -489,6 +507,7 @@ section{border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--line))}
   <p class="group">Simulating people</p>
   <div class="world">
     <article>
+      <a class="media vid" href="https://www.youtube.com/watch?v=lfhFmwcESRw" target="_blank" rel="noopener" aria-label="Watch on YouTube: Simulating Humans at Scale: Simile&#x27;s Joon Sung Park"><img src="img/real/w9-simile-video.jpg" alt="Video thumbnail: Simulating Humans at Scale: Simile&#x27;s Joon Sung Park" loading="lazy"><span class="play"><span>Watch: Simulating Humans at Scale: Simile&#x27;s Joon Sung Park</span></span></a>
       <div class="k">Palo Alto · co-founded by the Smallville researchers</div>
       <h3>Simile</h3>
       <div class="fund">$200M Series B · Jul 2026</div>
@@ -497,6 +516,7 @@ section{border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--line))}
       <div class="src"><a href="https://www.indexventures.com/perspectives/simulating-society-at-scale-our-investment-in-similes-200m-series-b/">Index Ventures</a> · <a href="https://baincapitalventures.com/insight/the-human-layer-of-ai-why-we-re-continuing-to-invest-in-simile/">Bain Capital Ventures</a> · <a href="https://siliconangle.com/?p=730905">SiliconANGLE</a></div>
     </article>
     <article>
+      <a class="media vid" href="https://www.youtube.com/watch?v=1RrPDLUcVqw" target="_blank" rel="noopener" aria-label="Watch on YouTube: Cracking the human simulation code: Aaru co-founders on refining the science of prediction"><img src="img/real/w9-aaru-video.jpg" alt="Video thumbnail: Cracking the human simulation code: Aaru co-founders on refining the science of prediction" loading="lazy"><span class="play"><span>Watch: Cracking the human simulation code: Aaru co-founders on refining the science of prediction</span></span></a>
       <div class="k">Founded March 2024</div>
       <h3>Aaru</h3>
       <div class="fund">Series A, reported $50M+ · Dec 2025</div>
@@ -505,6 +525,7 @@ section{border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--line))}
       <div class="src"><a href="https://techcrunch.com/2025/12/05/ai-synthetic-research-startup-aaru-raised-a-series-a-at-a-1b-headline-valuation">TechCrunch</a></div>
     </article>
     <article>
+      <a class="media vid" href="https://www.youtube.com/watch?v=l6SbEfYFrvo" target="_blank" rel="noopener" aria-label="Watch on YouTube: The future is predicted. Meet Artificial Societies&#x27; James He"><img src="img/real/w9-artificial-societies-video.jpg" alt="Video thumbnail: The future is predicted. Meet Artificial Societies&#x27; James He" loading="lazy"><span class="play"><span>Watch: The future is predicted. Meet Artificial Societies&#x27; James He</span></span></a>
       <div class="k">London, now San Francisco · Y Combinator</div>
       <h3>Artificial Societies</h3>
       <div class="fund">$5.35M total · Aug 2025</div>
@@ -516,6 +537,7 @@ section{border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--line))}
   <p class="group">Tools for running a cast of agents</p>
   <div class="world">
     <article>
+      <a class="media vid" href="https://www.youtube.com/watch?v=Y-rQSxACvOg" target="_blank" rel="noopener" aria-label="Watch on YouTube: AI Dev 25 x NYC | João Moura: Design, Develop, and Deploy Multi Agent Systems with CrewAI"><img src="img/real/w9-crewai-video.jpg" alt="Video thumbnail: AI Dev 25 x NYC | João Moura: Design, Develop, and Deploy Multi Agent Systems with CrewAI" loading="lazy"><span class="play"><span>Watch: AI Dev 25 x NYC | João Moura: Design, Develop, and Deploy Multi Agent Systems with CrewAI</span></span></a>
       <div class="k">Founder and CEO João Moura</div>
       <h3>CrewAI</h3>
       <div class="fund">$18M total · Oct 2024</div>
@@ -524,6 +546,7 @@ section{border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--line))}
       <div class="src"><a href="https://www.insightpartners.com/ideas/crewai-launches-multi-agentic-platform-to-deliver-on-the-promise-of-generative-ai-for-enterprise/">Insight Partners</a></div>
     </article>
     <article>
+      <a class="media vid" href="https://www.youtube.com/watch?v=aHCDrAbH_go" target="_blank" rel="noopener" aria-label="Watch on YouTube: Building Effective Agents with LangGraph"><img src="img/real/w9-langchain-video.jpg" alt="Video thumbnail: Building Effective Agents with LangGraph" loading="lazy"><span class="play"><span>Watch: Building Effective Agents with LangGraph</span></span></a>
       <div class="k">Makers of LangGraph and LangSmith</div>
       <h3>LangChain</h3>
       <div class="fund">$125M at $1.25B · Oct 2025</div>
@@ -532,6 +555,7 @@ section{border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--line))}
       <div class="src"><a href="https://www.langchain.com/blog/series-b">LangChain blog</a></div>
     </article>
     <article>
+      <a class="media vid" href="https://www.youtube.com/watch?v=E0k9Ppq6yXY" target="_blank" rel="noopener" aria-label="Watch on YouTube: Stateful Agents — Full Workshop with Charles Packer of Letta and MemGPT"><img src="img/real/w9-letta-video.jpg" alt="Video thumbnail: Stateful Agents — Full Workshop with Charles Packer of Letta and MemGPT" loading="lazy"><span class="play"><span>Watch: Stateful Agents — Full Workshop with Charles Packer of Letta and MemGPT</span></span></a>
       <div class="k">UC Berkeley spinout · the MemGPT team</div>
       <h3>Letta</h3>
       <div class="fund">$10M seed · Sep 2024</div>
@@ -543,6 +567,7 @@ section{border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--line))}
   <p class="group">Testing agents in an arena</p>
   <div class="world">
     <article>
+      <a class="media vid" href="https://www.youtube.com/watch?v=cO8qC6HBuBg" target="_blank" rel="noopener" aria-label="Watch on YouTube: Vending-Bench: Long-Horizon Agent Evals — Lukas Petersson, Andon Labs"><img src="img/real/w9-andon-labs-video.jpg" alt="Video thumbnail: Vending-Bench: Long-Horizon Agent Evals — Lukas Petersson, Andon Labs" loading="lazy"><span class="play"><span>Watch: Vending-Bench: Long-Horizon Agent Evals — Lukas Petersson, Andon Labs</span></span></a>
       <div class="k">San Francisco · Y Combinator W24</div>
       <h3>Andon Labs</h3>
       <p>It tests AI agents by having them run real or simulated businesses. In Vending-Bench, an agent starts with $500 and pays $2 a day to run a vending machine. In one failed run, Claude wrongly thought it had closed the business and wrote an FBI complaint about the fees.</p>
@@ -550,6 +575,7 @@ section{border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--line))}
       <div class="src"><a href="https://andonlabs.com/evals/vending-bench">Vending-Bench</a> · <a href="https://www.ycombinator.com/companies/andon-labs">Y Combinator</a></div>
     </article>
     <article>
+      <a class="media vid" href="https://www.youtube.com/watch?v=TNoAlMv4Eg8" target="_blank" rel="noopener" aria-label="Watch on YouTube: LMArena is now Arena"><img src="img/real/w9-lmarena-video.jpg" alt="Video thumbnail: LMArena is now Arena" loading="lazy"><span class="play"><span>Watch: LMArena is now Arena</span></span></a>
       <div class="k">Founded 2023 by UC Berkeley researchers</div>
       <h3>LMArena</h3>
       <div class="fund">$150M Series A at $1.7B · Jan 2026</div>
